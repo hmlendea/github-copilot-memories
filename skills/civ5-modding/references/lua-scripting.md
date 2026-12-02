@@ -2,6 +2,21 @@
 
 Civ5's Lua is based on **Lua 5.1.4**, stripped of `io`, `file`, `package`, `os` (only `clock`/`date`/`time`/`difftime` remain), `debug` (added in May 2012 via `EnableLuaDebugLibrary`), `load`/`loadfile`/`loadstring`/`module`/`require`, `__G`, and `getfenv`/`setfenv`. Code loading instead uses `include(file[, useRegex])`.
 
+### No Byte Order Mark
+
+A Lua file must not begin with a UTF-8 byte order mark. The bundled interpreter does not strip one, so the first statement is unparsable and the whole file fails to load. The symptom is a pair of `Logs/Lua.log` lines:
+
+```
+File Error: ...\MODS\MyMod\lua\mymod.lua
+Runtime Error: Error loading ...\MODS\MyMod\lua\mymod.lua.
+```
+
+Save scripts as UTF-8 **without** a BOM. Notably, this differs from the text XML files, which the game tolerates with or without a BOM; do not carry an editor's default forward from one to the other.
+
+### Declaration Order
+
+Lua resolves locals lexically. A `local function` cannot be called by an earlier one — a forward reference silently binds to a global (`nil`) and fails at call time. Declare helpers before their callers, or register event handlers only after every function they reference is defined.
+
 Everything practical runs through four event buses:
 - **`Events`** — UI and shell events routed through the engine (`LoadScreenClose`, `SerialEventCityCaptured`, UI field-change dirty events).
 - **`GameEvents`** — game-rule events (`PlayerDoTurn`, `CityCanTrain`, `PlayerAdoptPolicy`, `CanDeclareWar`…). The full list is on `Lua Game Events`; newer patches add flag-only events (`Events.InstalledModsUpdated`).
@@ -65,6 +80,46 @@ Events.SequenceGameInitComplete.Add(MyMod.ApplyDummyBuildings)
 ```
 
 `SetNumRealBuilding` persists with the city through saves; set-and-forget effects cost nothing per turn. Grant it again on any event that can remove it (captured city, razed city).
+
+### Renaming Cities
+
+`City:GetNameKey()` returns the `TXT_KEY_...` key currently attached to the city, and `City:SetName(key)` takes that key as a single argument — it does not translate text for you, and passing a second argument has no effect. There is no direct "base name" getter, so derive one before appending a suffix, or the next pass will append onto the previous result:
+
+```lua
+local SUFFIX_PATTERN = "_CIVILIZATION_[A-Z0-9_]+$"
+
+local function getBaseKey(nameKey)
+    if nameKey == nil then return nil end
+    return string.gsub(nameKey, SUFFIX_PATTERN, "")
+end
+
+local function applyCulturalSuffix(playerId, cityId)
+    local player = Players[playerId]
+    if player == nil then return end
+
+    local city = player:GetCityByID(cityId)
+    if city == nil then return end
+
+    local baseKey = getBaseKey(city:GetNameKey())
+    if baseKey == nil or baseKey == "" then return end
+
+    local civilizationInfo = GameInfo.Civilizations[player:GetCivilizationType()]
+    local nameKey = baseKey
+
+    if civilizationInfo ~= nil then
+        local candidateKey = baseKey .. "_" .. civilizationInfo.Type
+        if Locale.HasTextKey(candidateKey) then
+            nameKey = candidateKey
+        end
+    end
+
+    if city:GetNameKey() ~= nameKey then
+        city:SetName(nameKey)
+    end
+end
+```
+
+Two correctness points the example embodies: **test key existence with `Locale.HasTextKey`, not `Locale.Lookup(key) ~= ""`** (many keys resolve to an empty string, so the `Lookup` form accepts keys that do not exist), and **avoid `Plot:SetScriptData` for state you must read back** (it is a shared, easily clobbered namespace; derive state from the game where possible). Renames must re-run on capture, on creation, and on a periodic sweep, since a city's owning civilization can change at any of them.
 
 ### Persistence
 
@@ -132,8 +187,8 @@ Do not `include()` inside a UI callback — it reports success without importing
 | `Game.GetGameTurn()`, `Game.GetActivePlayer()` | — | Turn 0 on first activation; active player is human |
 | `Map.GetPlot(x, y)`, `Map.GetNumPlots()` | — | Grid index `x + y * width` |
 | `Unit:GetX()/GetY()`, `Unit:SetXY()` | — | Plot-level navigation |
-| `City:SetNumRealBuilding(id, count)` | — | Grant/remove dummy buildings |
-| `GameInfoTypes["BUILDING_…"]` | — | Id lookup; nil for missing types |
+| `City:SetNumRealBuilding(id, count)` | — | Grant/remove dummy buildings || `City:GetNameKey()` / `City:SetName(key)` | — | Read/write the city's `TXT_KEY_...` key; `SetName` takes the key only |
+| `Locale.HasTextKey(key)` | — | True when the key exists; use instead of `Locale.Lookup(key) ~= ""` || `GameInfoTypes["BUILDING_…"]` | — | Id lookup; nil for missing types |
 | `Locale.ConvertTextKey("TXT_KEY_…")` | — | Turns a key into translated text |
 
 Tables naming rows return `GameInfoTables` entries indexed by numeric id; `GameInfo.Civilizations()[id].Type` is the row-reading idiom, where `GameInfo["Civilizations"](id)` is the MachineTranslation-compatible older idiom.

@@ -51,12 +51,30 @@ stack traceback: …
 ```
 Lua runtime error at that line; everything after it in that chunk is skipped. Paths are truncated when the file was registered by a `content` action rather than as a normal entry point — provide a custom stack trace or a minimal root context to keep paths visible.
 
-## The Database Snapshot
+## The Database Snapshots
 
-Every game start writes `cache/Civ5DebugDatabase.db`, a SQLite file containing vanilla plus every loaded mod's changes. Use it for evidence rather than inspection of the XML:
+A game start writes several SQLite files under `cache/`. They serve different purposes, and knowing which to open saves time:
+
+| File | Contents | Use it for |
+|------|----------|------------|
+| `Civ5DebugDatabase.db` | Merged gameplay tables from vanilla plus every loaded mod (several hundred tables) | Verify what your `<Row>`/`<Update>` actually became |
+| `Civ5CoreDatabase.db` | Base gameplay tables without mod edits | Compare a modded value against the untouched baseline |
+| `Civ5ModsDatabase.db` | The **mod registry**, not gameplay data: `Mods`, `ModFiles`, `ModActions`, `ModEntryPoints`, `ScannedFiles` | Confirm a mod is registered, enabled, and what paths its files resolved to |
+| `Localization-*.db` | `LocalizedText` plus `Language_*` views | Verify a `Language_*` row landed |
+
+`Civ5ModsDatabase.db` is the one to read first when a mod "does nothing". It records the enabled state and the engine-resolved path of every file, so a path-case mismatch (`Lua/` registered but `lua/` resolved) is visible before any in-game testing:
 
 ```bash
-sqlite3 "$HOME/Documents/My Games/Sid Meier's Civilization V/cache/Civ5DebugDatabase.db" \
+sqlite3 "<user data>/cache/Civ5ModsDatabase.db" \
+  "SELECT ModID, Version FROM Mods WHERE Enabled = 1;"
+sqlite3 ... "SELECT Path, EvaluatedPath, Import FROM ModFiles;"
+sqlite3 ... "SELECT Location, Action, Param1 FROM ModActions;"
+```
+
+Gameplay verification (the case this section originally covered):
+
+```bash
+sqlite3 "<user data>/cache/Civ5DebugDatabase.db" \
   "SELECT Type, Cost, PrereqTech FROM Units WHERE Type LIKE 'UNIT_MYMOD%';"
 sqlite3 … "SELECT * FROM sqlite_master WHERE type='table' AND name LIKE '%MyMod%';"
 sqlite3 … "PRAGMA foreign_key_list(Building_YieldChanges);"
@@ -116,7 +134,11 @@ The SDK ships `CvGameCoreDLL` sources with solutions for VS2008/2010/2012. A 201
 | Symptom | Cause | Fix |
 |---------|-------|-----|
 | Mod row absent from snapshot | File aborted on a foreign key or duplicate key | Read `Database.log`, fix ordering or duplicate `Type` |
-| `TXT_KEY_…` on screen | Missing `Language_*` row, or its file aborted | Add the row; re-check the log |
+| Mod row absent, no `Database.log` error | File path not resolved (case mismatch on Linux) | Lowercase the directory and file names |
+| Lua file reports `File Error`/`Runtime Error: Error loading` | Path mismatch, or a UTF-8 BOM on the Lua file | Fix path; save without a BOM |
+| `TXT_KEY_...` on screen | Missing `Language_*` row, or its file aborted | Add the row; re-check the log |
+| Blank or missing letters in rendered text | Character outside the 195-glyph font repertoire | Transliterate to Latin-1 |
+| Mod list shows the wrong `(v N)` | Descriptor `version` attribute not updated (it is an integer) | Set `<Mod version="N">` |
 | Unit/building unbuildable, panel empty | `PrereqTech` not wired into the tech tree | Add `Technology_PrereqTechs` path, or use a real tech |
 | Crash immediately on game start | `BuildingClass` name mismatch or class without a default building | Align names; ensure `DefaultBuilding` exists |
 | Selection screen missing the civ | Fewer than two unique overrides | Add a unique unit or building |

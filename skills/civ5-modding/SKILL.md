@@ -13,6 +13,7 @@ Source material: [Modding (Civ5)](https://civilization.fandom.com/wiki/Modding_(
 
 1. **Never edit game files.** Everything goes in a mod folder built by ModBuddy; Steam file verification and expansion updates overwrite `Assets/`. Treat `Assets/DLC/Expansion2/Gameplay/XML/...` as read-only reference material.
 2. **Nothing appears in game unless it is wired to an action.** XML/SQL is inert until listed under `<Actions><OnModActivated>` as `UpdateDatabase`, and a Lua UI file is inert until declared as an `<EntryPoint type="InGameUIAddin">`. This is the single most common "my mod does nothing" cause.
+3. **Mod-relative paths must be lowercase.** The engine lowercases every registered path, so on a case-sensitive filesystem (Linux, and therefore Proton or native Linux) a `Lua/` or `XML/` folder is not found and the action or entry point silently does nothing. Store and reference directories and file names in lowercase.
 3. **Files the game must read at runtime must be imported into the VFS** (`ImportIntoVFS` in the project, `import="1"` in `.modinfo`): UI XML, Lua files loaded by other files, art, and the DLL. Files consumed only through the database/text actions should not be imported.
 4. **XML is not a data format, it is SQL.** `<Row>` is `INSERT`, `<Update>` is `UPDATE`, `<Delete>` is `DELETE`, `<Replace>` is insert-or-replace, `<Table>`/`<Column>` are DDL. A second `INSERT` of an existing `Type` fails on the primary key and is only reported in `Database.log` — it does not override. Modify existing rows with `<Update>`; fully replace them with `<Replace>`.
 5. **Never gap a primary key.** Deleting a row from a table the UI iterates (notably `Policies`) leaves an `ID` hole and every later row becomes invisible to the UI. Disable content (`<Replace>` with a null/blocked value, or an `UPDATE ... SET` guard) rather than deleting it.
@@ -20,7 +21,9 @@ Source material: [Modding (Civ5)](https://civilization.fandom.com/wiki/Modding_(
 7. **Expansion dependency must be declared.** BNW-only tables (`Beliefs`, tourism, ideologies, `Corporations` in CBP) fail silently or abort the file without the DLC dependency. Add the DLC dependency in ModBuddy rather than hand-writing its GUID; BNW's is `6DA07636-4123-4018-B643-6575B4EC336B`.
 8. **A civilization needs at least two unique overrides** (units or buildings) or it is filtered out of the civilization-selection screen, and **only one leader per civilization displays** in the setup screen. Both are engine behaviour, not user error.
 9. **Enable logging before the first test.** `config.ini`: `LoggingEnabled = 1`, `ValidateGameDatabase = 1`, `EnableTuner = 1`, `EnableLuaDebugLibrary = 1`; `usersettings.ini`: `DebugMode = 1`. Without them, a failed XML file and a failed Lua file are indistinguishable from a design mistake.
-10. **A Lua syntax error kills the whole file; a runtime error kills the rest of the chunk.** In both cases the game keeps running, so a silent no-op is usually `Lua.log`/`Database.log`, not the design.
+10. **A Lua syntax error kills the whole file; a runtime error kills the rest of the chunk.** In both cases the game keeps running, so a silent no-op is usually `Lua.log`/`Database.log`, not the design. A Lua file must also be saved **without a UTF-8 byte order mark**: the interpreter does not strip one, and a BOM makes the whole file unparsable (`File Error` then `Runtime Error: Error loading`).
+11. **The font covers only ASCII, Latin-1, and `Ł`/`ł`/`Œ`/`œ`.** All text is rendered with one 195-glyph font family, so any other character draws as a blank. Transliterate extended-Latin letters in every user-visible string; a mod cannot add glyphs.
+12. **The descriptor `version` is an integer.** The `<Mod version="N">` attribute is numeric and is what the mod list shows as `(v N)`; it is unrelated to any version string you place in `<Properties>` or an XML comment.
 
 ## Layout
 
@@ -54,12 +57,12 @@ Generated `.modinfo` structure (written by ModBuddy; hand-editing is supported b
 
 | Need | Where | Reference |
 |------|-------|-----------|
-| ModBuddy, `.modinfo`, VFS import rules, actions and entry points, install paths, Workshop, load order, compatibility, troubleshooting | `.civ5proj`, `.modinfo` | `references/mod-packaging.md` |
+| ModBuddy, `.modinfo`, VFS import rules, actions and entry points, install paths (including Proton), load order, compatibility, descriptor version, troubleshooting | `.civ5proj`, `.modinfo` | `references/mod-packaging.md` |
 | XML `GameData` semantics, SQL equivalents, schema and foreign keys, ordering, deletion hazards, custom tables | `XML/`, `SQL/` | `references/database-xml-sql.md` |
 | Civilizations, leaders and AI flavours, traits, units, promotions, buildings, improvements, resources, policies, beliefs, technologies, projects, processes, specialists, city-states, natural wonders | `XML/` tables | `references/content-definitions.md` |
 | Lua sandbox, `include`, `Events`/`GameEvents`/`LuaEvents`, `GameInfoTypes`, persistence, dummy-object patterns, performance | `Lua/` | `references/lua-scripting.md` |
 | `Context` XML, `LuaContext`, `Controls`, callbacks, popups, UI overrides, DDS atlases, art defines, leader scenes | `UI/`, `Art/` | `references/ui-and-art.md` |
-| `Language_*` rows, `TXT_KEY` naming, lookups, gender/plural/forms, markup, icon tags | `Language/`, text XML | `references/localisation.md` |
+| `Language_*` rows, `TXT_KEY` naming, lookups, gender/plural/forms, markup, icon tags, font glyph coverage and storage | `Language/`, text XML | `references/localisation.md` |
 | `config.ini` and `usersettings.ini`, `Database.log`, `Lua.log`, `XML.log`, FireTuner, `Civ5DebugDatabase.db`, IGE, SDK, DLL, failure catalogue | — | `references/debugging-and-tools.md` |
 
 Open only the reference needed for the task.
@@ -88,5 +91,7 @@ Open only the reference needed for the task.
 - **`include()` has real traps**: only VFS-imported files load, only the first eight characters of a name are compared in some paths, and calling it from a UI event handler can silently report success without importing globals.
 - **Persistence is string-based and slow.** `ModData` is a SQLite-backed key/value store; per-turn writes are measurably expensive. Cache locally, write on change, and never treat `ScriptData` as private — it is shared with every other mod.
 - **A runtime error in an event handler aborts the rest of that chunk, not the game**, so partial effects are the normal symptom of a Lua bug.
+- **Text is limited to one 195-glyph font.** ASCII, Latin-1, and `Ł`/`ł`/`Œ`/`œ` are the entire repertoire; extended-Latin letters (`ā`, `ș`, `ł`, `š`, ...) have no glyph and render blank. There is no supported way to add glyphs, so content must be transliterated to fit.
+- **Path casing is a silent failure on Linux.** The engine lowercases mod-relative paths but does not correct them; a `Lua/` folder works on Windows and does nothing on a case-sensitive install. Keep directories and file names lowercase everywhere for one asset set that runs on every platform.
 - **Mods with `AffectsSavedGames = 1` cannot be added to or removed from an existing save** without risking corruption; state that plainly when publishing.
 - Multiplayer requires every player to run an identical mod set; DLL-changing mods must be distributed consistently or the game desyncs.

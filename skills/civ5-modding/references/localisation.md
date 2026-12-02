@@ -21,7 +21,35 @@ Civ5 stores all strings as `Language_*` tables keyed by `Tag`:
 | `Language_fr_FR`, `Language_de_DE`, `Language_es_ES`, `Language_it_IT`, `Language_ja_JP`, `Language_ko_KR`, `Language_pl_PL`, `Language_ru_RU`, `Language_zh_Hans_CN`, `Language_pt_BR` | shipped localisations |
 
 Everything unresolved shown to a player is a missing tag: `TXT_KEY_…` text on screen means the row is absent, misspelled, or in a file that aborted.
+## Storage
 
+The rows above are the authoring format. At runtime the game consolidates them into `cache/Localization-Merged.db`, which holds one `LocalizedText(Language, Tag, Text, Gender, Plurality, ...)` table plus a per-locale **view** named `Language_<LOCALE>`:
+
+```sql
+CREATE VIEW Language_en_US AS
+  SELECT Tag, Text, Gender, Plurality FROM LocalizedText WHERE Language = 'en_US';
+```
+
+The XML element name is accepted in either case (`<Language_en_US>` and `<Language_EN_US>` both work, and real mods ship both); the view names in the database are upper-case (`Language_DE_DE`, `Language_ZH_HANT_HK`). Query the view to confirm a row landed:
+
+```bash
+sqlite3 "<user data>/cache/Localization-Merged.db" \
+  "SELECT Text FROM Language_en_US WHERE Tag = 'TXT_KEY_MYTHING';"
+```
+
+This is a separate database from `Civ5DebugDatabase.db`, which holds gameplay tables and has no `Language_*` storage of its own.
+
+## Character Coverage
+
+The game ships a single text font family, Tw Cen MT, at sizes 14–24 (`Assets/UI/Fonts/Tw Cent MT/TwCenMT*.ggxml`), plus an icon-only font. Each size contains **195 glyphs**: U+0020–U+007E, U+00A0–U+00FF, and four extras — `Œ` (338), `œ` (339), `Ű` (344), `ű` (345).
+
+Anything outside that set has no glyph and renders as a missing/blank character; the text is stored correctly and simply cannot be drawn. Practical consequence for names and any user-visible string:
+
+- Latin-1 (`á`, `ñ`, `ç`, `ö`, `ß`, ...) is safe.
+- Extended Latin (`ā`, `ī`, `ū`, `ē`, `ș`, `ț`, `ł`, `ż`, `š`, `ğ`, ...) is **not** safe. Transliterate to a Latin-1 equivalent (`ā` → `a`, `ș` → `s`, `ł` → `l`) and drop what has no equivalent.
+- `Ł`/`ł` and `Œ`/`œ` are the only extended-Latin letters present beyond Latin-1.
+
+There is no supported way for a mod to add glyphs to this font: expanding it means replacing textures and glyph-definition files that the UI font system reads, which is not a modding surface. Design content to fit the repertoire rather than attempting to extend it.
 ## Key Conventions
 
 - `TXT_KEY_` prefix is required by the loader for text used as a key; the loader warns when a `Description`/`Help` value does not start with `TXT_KEY_`.
@@ -70,7 +98,7 @@ A mod that ships only English shows `TXT_KEY_…` in every other language for an
 
 ## Debugging Text
 
-- A raw `TXT_KEY_…` on screen: the tag is missing, or its file aborted. Check `Logs/Database.log` for `does not start with 'TXT_KEY_'` and foreign-key errors.
-- Wrong icon: the `[ICON_…]` name is not in `CIV5IconFontMapping`; the failure is silent, leaving literal text.
+- A raw `TXT_KEY_…` on screen: the tag is missing, or its file aborted. Check `Logs/Database.log` for `does not start with 'TXT_KEY_'` and foreign-key errors.- A blank or missing character in otherwise-correct text: the character is outside the 195-glyph font repertoire; transliterate it.
+- Text appears in English but not in a localised client: only `Language_en_US` is required, and a mod that ships one locale shows untranslated content elsewhere unless the other tables are populated.- Wrong icon: the `[ICON_…]` name is not in `CIV5IconFontMapping`; the failure is silent, leaving literal text.
 - Wrapped or clipped labels: `[NEWLINE]` inside a single-line control, or markup inside an attribute that is not a text control.
 - A Civilopedia link goes nowhere: `[LINK=…]` must name a `Type` that exists in the `Concepts`/Civilopedia table.

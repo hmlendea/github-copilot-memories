@@ -14,6 +14,21 @@
 
 Aspyr's macOS and Linux ports relocate user data (for the Mac build, conventionally `~/Documents/Aspyr/Sid Meier's Civilization 5`, and the Linux build under its own Aspyr prefix). Locate it by running the game once and searching for `Logs/Lua.log` rather than assuming a path.
 
+Under Proton the game is a Windows build, so user data lives inside the prefix at `<steam>/steamapps/compatdata/<appid>/pfx/drive_c/users/steamuser/Documents/My Games/Sid Meier's Civilization 5` (appid `8930` for the base game). Mods installed into the Aspyr directory are invisible to a Proton run, and vice versa; install where the currently selected runtime reads.
+
+### Mod-Relative Paths Are Lowercased
+
+The engine lowercases every mod-relative path when it registers the mod and when it later loads those files. On a case-sensitive filesystem (Linux, and therefore any Proton or native Linux install) a folder written as `Lua/` or `XML/` does not exist under the name the engine asks for, so the file is silently skipped: the database action never runs and the Lua entry point never executes. Store and reference directories and file names in **lowercase** (`lua/`, `xml/`, `mymod.lua`).
+
+The failure is quiet and easy to misread as a logic bug: the mod still appears enabled and its rows simply never arrive. Confirm the registered path rather than the folder you created:
+
+```bash
+sqlite3 "<user data>/cache/Civ5ModsDatabase.db" \
+  "SELECT Path, EvaluatedPath, Import FROM ModFiles;"
+```
+
+`EvaluatedPath` is what the engine resolved, and its lowercased directory names expose the mismatch. Example: a descriptor that references `Lua/MyMod.lua` resolves to `...\MyMod\lua/mymod.lua`, which is a different path from the `Lua/` folder on disk.
+
 The `.civ5proj` and `.modinfo` both live in the same tree as the content; ModBuddy builds into `MODS`, and Steam Workshop uploads from the built copy.
 
 ## ModBuddy
@@ -70,6 +85,16 @@ Consequence of the `include` path handling: names are matched loosely and, on so
 - `SetDllPath` selects which of the shipped DLL names your replacement occupies (vanilla, `_Expansion`, `_Expansion2`). It must match the build you compiled.
 - Every file listed must also appear under `<Files>`; ModBuddy maintains that list with an `md5` and the import flag. A stale `md5` after an out-of-band edit causes a rebuild mismatch.
 
+## Descriptor Version
+
+The `version` attribute of the root `<Mod>` element is an **integer**, not a free-form version string. The game stores it in an `INTEGER` column and displays it in the mod list as `(v N)`; a dotted or otherwise non-numeric value does not survive. Every official descriptor declares `version="1"`, and published mods number sequentially (`2`, `3`, ... `999`).
+
+Consequences:
+
+- A version carried only in an XML comment or in a `<Properties>` field is not displayed. The launcher reads the attribute.
+- When generating descriptors, fold a release version into digits deterministically rather than emitting a constant. Padding the minor component to three digits keeps ordering stable (`26.1.0` → `260010`, `26.123.0` → `261230`).
+- Bump the integer when the mod changes, because `MinCompatibleSaveVersion` and Workshop update ordering are compared numerically.
+
 ## Entry Points
 
 ```xml
@@ -116,6 +141,9 @@ Consequence of the `include` path handling: names are matched loosely and, on so
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | Mod enabled, nothing changes | XML never wired to `UpdateDatabase`, or no actions at all | Add the file to `OnModActivated/UpdateDatabase` |
+| Mod enabled on Linux, database action never ran | Uppercase directory (`Lua/`, `XML/`) but the engine lowercases the path | Rename directories and file names to lowercase |
+| Lua entry point reports `File Error` then `Runtime Error: Error loading` | Path mismatch, or a UTF-8 byte order mark at the start of the file | Fix the path; save the Lua without a BOM |
+| Mod list shows `(v 1)` regardless of release version | The numeric `version` attribute was not updated | Set the `<Mod version="N">` attribute |
 | UI addin never runs | Lua not declared as `EntryPoint`, or a syntax error in the file | Check `Lua.log` first line for the file name |
 | Civilization missing from selection | Fewer than two unique overrides | Add a unique unit or building |
 | Second leader ignored | Only one leader per civ is displayed | Use a single leader, or split into two civs |

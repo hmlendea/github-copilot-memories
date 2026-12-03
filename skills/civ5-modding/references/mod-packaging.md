@@ -130,11 +130,14 @@ Consequences:
 
 ## Publishing
 
+Civ5 uses the **legacy `ISteamRemoteStorage` Workshop API**; SteamCMD's depot-based `workshop_build_item` and the modern `ISteamUGC` item-update path both fail for app `8930`. The full verified procedure, including publishing from Linux without ModBuddy, the SDK, or SteamCMD, is in `references/workshop-publishing.md`.
+
 1. Build with ModBuddy and verify in game.
 2. `ModBuddy → Tools → Publish` (or `Upload`) to push to the Steam Workshop; the first upload creates the item and fixes the `id` in the `.modinfo`.
 3. Update by uploading again; the `.modinfo` `id` is what binds the upload to the existing Workshop entry — never change it after publishing.
 4. `Teaser` and `Description` accept the markup described in `references/localisation.md`.
 5. Keep the `Build/` output in version control only if you accept MD5 churn; committing sources and building in CI is cleaner.
+6. For headless or CI publishing see `references/workshop-publishing.md`: the payload is a `.civ5mod` 7-Zip archive, each upload writes package and preview to Steam Cloud with `FileWrite` and publishes by **name**, and a running, logged-in Steam client owned by the publisher is mandatory — GitHub-hosted runners cannot publish.
 
 ## Troubleshooting Table
 
@@ -152,5 +155,8 @@ Consequences:
 | Policy UI button gone | A policy row was deleted, leaving an id gap | Never `DELETE` from `Policies`; disable instead |
 | Map never appears, instant victory | No valid start region; `Civilization_Start_Region_*` unsatisfiable | Use `REGION_GRASS`/`REGION_PLAINS`, or relax the preference |
 | Whole file ignored | A foreign key or duplicate-key error aborted it | `Database.log` names the file and the constraint |
+| Workshop upload: `no workshop depot found` | SteamCMD `workshop_build_item` against legacy app `8930` | Use the legacy `ISteamRemoteStorage` API; see `references/workshop-publishing.md` |
+| Workshop upload: `EResult.k_EResultInvalidParam (8)` | Modern `ISteamUGC` item update on app `8930` | Use the legacy `ISteamRemoteStorage` API |
+| Workshop upload: `EResult.k_EResultFileNotFound (9)` | Local path passed instead of a Steam Cloud name, or the item is a web-created 0 B placeholder | `FileWrite` then publish by name; create items through `PublishWorkshopFile` |
 | Mod works alone, breaks with another | Both replace the same vanilla UI file or delete the same rows | Refactor to registration libraries; declare `Blocks` |
 | Saved game will not load | `AffectsSavedGames` changed mid-game | Start a new game |

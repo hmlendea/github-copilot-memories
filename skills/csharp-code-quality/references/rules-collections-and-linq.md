@@ -20,3 +20,4 @@ One directive per C# rule in this area. Explicit local instructions prevail; see
 - Use the `First` and `Last` properties of `LinkedList<T>` instead of the `First()` and `Last()` extension methods.
 - Use `Contains(value)` instead of `Any(x => x == value)` for simple equality checks.
 - Use `First()` or `Single()` instead of `FirstOrDefault()` or `SingleOrDefault()` on collections established to contain elements.
+- Non-public members that always construct a specific concrete type return that type (`Dictionary<K, V>`, `List<T>`, an array), not an interface; never add `ToList()`/`ToArray()` copies or change the construction merely to keep an interface return (`CA1859`).

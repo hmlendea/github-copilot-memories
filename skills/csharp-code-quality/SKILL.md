@@ -28,6 +28,7 @@ Use the [coding instructions](../../instructions/csharp/csharp.coding.instructio
 
 - Prefer sequential guard clauses for independent preconditions and cohesive named predicates when a long compound condition obscures intent. Preserve short-circuit order and semantics.
 - In loops, use `continue` guards for per-item exclusions rather than nesting the remaining body. Do not assume `foreach` plus `if` is inefficient or replace it with LINQ/materialisation solely to remove the conditional; hoist loop-invariant checks only when semantics are unchanged.
+- Declare the concrete type a non-public member constructs or returns (`Dictionary<K, V>`, `List<T>`, an array) instead of an interface (`IEnumerable<KeyValuePair<K, V>>`); `CA1859` then does not fire. Public/protected contracts keep `IEnumerable<T>`; never add `ToList()`/`ToArray()` copies to keep an interface return.
 
 ## Parsing, Exceptions And Option Validation
 
@@ -36,11 +37,12 @@ Use the [coding instructions](../../instructions/csharp/csharp.coding.instructio
 - For null arguments, prefer `ArgumentNullException.ThrowIfNull` when supported by the target framework, or the existing project guard helper. Otherwise use `ArgumentNullException` with the genuine parameter name; do not define a custom exception or subclass a guard utility for null validation.
 - Apply the [argument-guard policy](../../instructions/csharp/csharp.error-handling.instructions.md#argument-guards): prefer supported BCL or existing project guards whenever their predicate, validation order, exception type, parameter name and diagnostics fit. Reuse domain-specific guards for cohesive policy checks; retain explicit validation when compatible guards are unavailable.
 - Inspect automatic guard messages for sensitive-value exposure. Preserve bounded, non-sensitive diagnostics and central string or invariant-culture interpolated messages; do not catch and replace a guard exception for message formatting or introduce a package or exception subclass solely for brevity.
+- Use `nameof(...)` rather than hardcoded type, variable, parameter, or property names in exception messages and validation diagnostics; compose nested or configuration paths from `nameof(...)` segments so renames remain safe.
 - Never invent an unused parameter merely to supply exception `ParamName`. Name a real argument only when that argument is invalid; identify the invalid option and value in the message, masking sensitive values per the [security instructions](../../instructions/csharp/csharp.security.instructions.md).
 
 ## Rule Catalogue
 
-The `references/rules-*.md` files contain one directive per C# quality and reliability rule (297 rules); the [security instructions](../../instructions/csharp/csharp.security.instructions.md) contain the 70 security rules. Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
+The `references/rules-*.md` files contain one directive per C# quality and reliability rule (299 rules); the [security instructions](../../instructions/csharp/csharp.security.instructions.md) contain the 70 security rules. Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
 
 - Precedence: explicit local instructions and required external contracts prevail over a catalogue directive. Report each conflict instead of silently selecting a policy.
 - Markers: **Local precedence** records a local deviation.

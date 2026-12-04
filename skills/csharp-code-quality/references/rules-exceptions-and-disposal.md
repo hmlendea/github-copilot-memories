@@ -21,6 +21,7 @@ One directive per C# rule in this area. Explicit local instructions prevail; see
 - Never throw from `ToString`, `Equals`, `GetHashCode`, `Dispose`, event accessors, static constructors, module initialisers, equality operators, or implicit conversion operators. Exempt: `NotImplementedException`; in event accessors also `InvalidOperationException`, `NotSupportedException`, and `ArgumentException`.
 - Implement `IDisposable` via the standard dispose method: `Dispose()` calls `Dispose(true)` then `GC.SuppressFinalize(this)`, unsealed types declare `protected virtual void Dispose(bool disposing)`, any finaliser calls `Dispose(false)`, and derived types override `Dispose(bool)` rather than re-implementing `IDisposable`.
 - Pass only names of genuine parameters to the `paramName` argument of `ArgumentException` and its subclasses, preferably via `nameof`.
+- Use `nameof(...)` rather than hardcoded type, variable, parameter, or property names in exception messages and validation diagnostics; compose nested or configuration paths from `nameof(...)` segments so renames remain safe.
 - Never dispose an object more than once (for example an explicit `Dispose()` plus `using`).
 - Call `GC.SuppressFinalize(this)` only within the `Dispose()` implementation.
 - Never create an exception without throwing it.

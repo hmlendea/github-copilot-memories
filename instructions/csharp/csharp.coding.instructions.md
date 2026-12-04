@@ -71,7 +71,7 @@ private static bool IsValidUtf8(byte[] body)
 - Within each field subgroup and other member group: `public` -> `protected internal` -> `protected` -> `internal` -> `private protected` -> `private`. Preserve overload adjacency.
 - Private/internal constants use `const Type Name = value;`; public constant values use `public static Type Name => value;`, never `public const`, to prevent client-side inlining. Use named constants for repeated protocol literals and fixed values.
 - Preserve and refresh XML summaries for every public NuGet class/member, including enum members. Never eliminate a public NuGet member without an explicit request.
-- Prefer concrete types for implementation details; retain mandatory class interfaces, collection contracts, and genuine substitution boundaries.
+- Prefer concrete types for implementation details; retain mandatory class interfaces, public/protected collection contracts, and genuine substitution boundaries. Declare the concrete type a non-public member constructs or returns (`Dictionary<K, V>`, `List<T>`, an array) instead of an interface so `CA1859` does not fire; never add `ToList()`/`ToArray()` copies to keep an interface return.
 
 ## Construction, Properties And Methods
 

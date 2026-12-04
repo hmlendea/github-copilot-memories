@@ -50,6 +50,7 @@ One directive per C# rule in this area. Explicit local instructions prevail; see
 - Never declare a mutable non-private field `readonly` (for example a `readonly` array or `List<T>`); `readonly` protects only the reference. Use an immutable or read-only type, or declare the field `private`.
 - Initialise `static` fields inline instead of within a static constructor.
 - Never let two methods share an identical implementation; delegate one to the other.
+- Express a body that is one equivalent expression with `=>`, including a single call: void delegation to another method, a check delegated to a shared validator, a return, `throw`, or a `new()` initialiser. A method whose entire body is one call never uses a block wrapping that call. Retain a block only for control-flow constructs, required local declarations, and disposal or exception scopes without an equivalent expression.
 - Invoke events with a `sender` (`this`, or `null` for static events) and non-null event arguments (`EventArgs.Empty` when there is no data).
 - Ensure each property getter returns, and each setter assigns, the field corresponding to that property.
 - Delete private fields that are assigned but never read.

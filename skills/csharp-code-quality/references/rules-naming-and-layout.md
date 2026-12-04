@@ -21,4 +21,5 @@ One directive per C# rule in this area. Explicit local instructions prevail; see
 - Start an `if` that succeeds a closing brace on a separate line, or combine it into `else if`.
 - Indent the single statement of a braceless `if` or loop body, and never indent the subsequent statement at that level.
 - Declare all overloads of a method adjacent to each other.
+- Separate block control-flow statements (`if`, `for`, `foreach`, `while`, `do`, `switch`, `try`, `using`) and `continue` / `break` from adjacent non-control-flow statements in the same block by one blank line above and below. The blank line applies unconditionally, including every variable declaration preceding an `if`, `for`, `foreach`, `while`, or other control-flow statement, regardless of whether that statement consumes the declared variable. Separate `return` / `throw` only above; pad neither block boundaries (directly after `{` or directly before `}`) nor adjacent control-flow statements, and never separate an `else`, `else if`, `catch`, or `finally` from its preceding clause.
 - Never commit comments without text (`//`, `/* */`).

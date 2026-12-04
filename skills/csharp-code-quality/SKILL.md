@@ -39,10 +39,11 @@ Use the [coding instructions](../../instructions/csharp/csharp.coding.instructio
 - Inspect automatic guard messages for sensitive-value exposure. Preserve bounded, non-sensitive diagnostics and central string or invariant-culture interpolated messages; do not catch and replace a guard exception for message formatting or introduce a package or exception subclass solely for brevity.
 - Use `nameof(...)` rather than hardcoded type, variable, parameter, or property names in exception messages and validation diagnostics; compose nested or configuration paths from `nameof(...)` segments so renames remain safe.
 - Never invent an unused parameter merely to supply exception `ParamName`. Name a real argument only when that argument is invalid; identify the invalid option and value in the message, masking sensitive values per the [security instructions](../../instructions/csharp/csharp.security.instructions.md).
+- Express a method whose entire body delegates to another method with `=>`, including a validation wrapper delegating to a shared validator; never wrap a single call in a block.
 
 ## Rule Catalogue
 
-The `references/rules-*.md` files contain one directive per C# quality and reliability rule (299 rules); the [security instructions](../../instructions/csharp/csharp.security.instructions.md) contain the 70 security rules. Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
+The `references/rules-*.md` files contain one directive per C# quality and reliability rule (301 rules); the [security instructions](../../instructions/csharp/csharp.security.instructions.md) contain the 70 security rules. Load every reference whose topic the change touches, and the security instructions for any security-relevant change.
 
 - Precedence: explicit local instructions and required external contracts prevail over a catalogue directive. Report each conflict instead of silently selecting a policy.
 - Markers: **Local precedence** records a local deviation.

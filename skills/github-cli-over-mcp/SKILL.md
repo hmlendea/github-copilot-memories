@@ -1,5 +1,5 @@
 ---
-name: gh-cli-over-mcp
+name: github-cli-over-mcp
 description: "Use for any GitHub issue/PR/repo/label operation. Prefer gh CLI commands over MCP tools."
 ---
 When interacting with GitHub, use `gh` CLI commands (gh issue, gh pr, gh api) run in the

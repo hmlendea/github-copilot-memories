@@ -297,7 +297,7 @@ The [kotlin-code-quality](skills/kotlin-code-quality/SKILL.md) skill applies to 
 
 The [Python coding instructions](instructions/python/python.coding.instructions.md) require [python-code-quality](skills/python-code-quality/SKILL.md) for Python edits and reviews, including async code, Django, AWS Lambda, and data science and machine learning libraries, even without diagnostics; explicit local instructions and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per Python rule in topic references, with security rules in the [Python security instructions](instructions/python/python.security.instructions.md), which apply to every Python source file.
 
-The [gh-actions-code-quality](skills/gh-actions-code-quality/SKILL.md) skill applies to relevant GitHub Actions workflow and analyser concerns, even without diagnostics; explicit local instructions, the canonical workflow templates, and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per GitHub Actions rule in topic references, with security rules in the [GitHub Actions security instructions](instructions/gh-actions/gh-actions.security.instructions.md), which apply to every workflow and action metadata file.
+The [github-actions-code-quality](skills/github-actions-code-quality/SKILL.md) skill applies to relevant GitHub Actions workflow and analyser concerns, even without diagnostics; explicit local instructions, the canonical workflow templates, and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per GitHub Actions rule in topic references, with security rules in the [GitHub Actions security instructions](instructions/gh-actions/gh-actions.security.instructions.md), which apply to every workflow and action metadata file.
 
 The [Shell coding instructions](instructions/shell/shell.coding.instructions.md) require [shell-code-quality](skills/shell-code-quality/SKILL.md) for shell script edits and reviews, even without diagnostics; explicit local instructions and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per Shell rule in topic references, with security rules in the [Shell security instructions](instructions/shell/shell.security.instructions.md), which apply to every shell script.
 
@@ -394,7 +394,7 @@ The tracked project is content-focused. Instruction families are separated by la
 | [hooks/](hooks/) | Runtime instruction-read enforcement used by the LiteLLM agent |
 | `instructions/common/` | Shared coding, naming, error-handling, security and privacy, test-design, documentation, and skill-frontmatter principles |
 | `instructions/csharp/` | C# language, project, testing, mapping, logging, MonoGame, and NuciXNA guidance |
-| `instructions/gh-actions/` | GitHub Actions security guidance and security rules; the remaining GitHub Actions rules reside in the `gh-actions-code-quality` skill |
+| `instructions/gh-actions/` | GitHub Actions security guidance and security rules; the remaining GitHub Actions rules reside in the `github-actions-code-quality` skill |
 | `instructions/git/` | Git safety rules that prevent autonomous state changes and destructive operations |
 | `instructions/github/` | GitHub Actions workflow naming and documentation rules |
 | `instructions/html/` | HTML security guidance and security rules; the remaining HTML rules reside in the `html-code-quality` skill |

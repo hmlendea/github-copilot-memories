@@ -1,5 +1,5 @@
 ---
-name: gh-actions-code-quality
+name: github-actions-code-quality
 description: "Use when editing or reviewing GitHub Actions workflows or action metadata for TODO comments, package manager consent flags, shell glob expansion, container image tags, or analyser diagnostics, and to apply the complete GitHub Actions rule catalogue: naming, layout, and comments, and commands and containers. Preserves non-interactive execution and reproducible container images even without analyser diagnostics."
 ---
 

@@ -41,7 +41,8 @@ TEMPLATE_MAP = {
     "nuget-release.yml": ("nuget-release.yml", "nuget-release.yml", "nuget-release.md"),
     "github-release-dotnet.yml": ("github-release-dotnet.yml", "github-release.yml", "github-release-dotnet.md"),
     "github-release-nuget.yml": ("github-release-nuget.yml", "github-release.yml", "github-release-nuget.md"),
-    "github-release-android.yml": ("github-release-android.yml", "github-release.yml", "github-release-android.md"),
+    "github-release-kotlin-android.yml": ("github-release-kotlin-android.yml", "github-release.yml", "github-release-kotlin-android.md"),
+    "github-release-dotnet-android.yml": ("github-release-dotnet-android.yml", "github-release.yml", "github-release-dotnet-android.md"),
     "github-release-electron.yml": ("github-release-electron.yml", "github-release.yml", "github-release-electron.md"),
     "github-release-mod.yml": ("github-release-mod.yml", "github-release.yml", "github-release-mod.md"),
     "steam-workshop-release.yml": ("steam-workshop-release.yml", "steam-workshop-release.yml", "steam-workshop-release.md"),
@@ -52,7 +53,8 @@ TEMPLATE_MAP = {
 GITHUB_RELEASE_VARIANTS = {
     "dotnet": "github-release-dotnet.yml",
     "nuget": "github-release-nuget.yml",
-    "android": "github-release-android.yml",
+    "kotlin-android": "github-release-kotlin-android.yml",
+    "dotnet-android": "github-release-dotnet-android.yml",
     "mod": "github-release-mod.yml",
     "electron": "github-release-electron.yml",
 }
@@ -585,7 +587,7 @@ def main():
             args = args[1:]
         elif args[0] == "--variant":
             if len(args) < 2:
-                print("Usage: validate_github_actions.py [--force] [--variant dotnet|nuget|android|electron|mod] "
+                print("Usage: validate_github_actions.py [--force] [--variant dotnet|nuget|kotlin-android|dotnet-android|electron|mod] "
                       "<repo_root> <workflow_file> [generated_file]")
                 print("  --variant selects the template variant for github-release.yml or security.yml")
                 sys.exit(2)
@@ -595,7 +597,7 @@ def main():
             break
 
     if len(args) < 2:
-        print("Usage: validate_github_actions.py [--force] [--variant dotnet|nuget|android|electron|mod] "
+        print("Usage: validate_github_actions.py [--force] [--variant dotnet|nuget|kotlin-android|dotnet-android|electron|mod] "
               "<repo_root> <workflow_file> [generated_file]")
         print("  workflow_file: an output file name (e.g. dotnet.yml, github-release.yml)")
         print("  If generated_file not provided, reads from stdin")

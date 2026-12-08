@@ -6,7 +6,7 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 
 ### Generation Contract
 
-1. Use this template only for Electron projects that build release artefacts through `electron-builder`. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For a repository that hosts a NuGet package, use `rules/github-release-nuget.md` instead. For an Android project that builds an APK release artefact through Gradle, use `rules/github-release-android.md` instead.
+1. Use this template only for Electron projects that build release artefacts through `electron-builder`. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For a repository that hosts a NuGet package, use `rules/github-release-nuget.md` instead. For a Kotlin Android project that builds an APK release artefact through Gradle, use `rules/github-release-kotlin-android.md` instead. For a .NET for Android project that builds a release APK through `dotnet publish`, use `rules/github-release-dotnet-android.md` instead.
 2. Use an exact copy of `templates/github-release-electron.yml`; preserve the workflow `name`, triggers, permissions, job, steps, action versions, indentation, and whitespace layout.
 3. The template must remain exactly as written, with only the placeholders replaced.
 4. The `contents: write` permission is required to publish release assets and must remain.

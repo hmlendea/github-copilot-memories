@@ -18,8 +18,8 @@ The `references/rules-*.md` files contain one directive per GitHub Actions quali
 - Known deviations:
   - The rule requiring an explicit consent flag on package manager commands conflicts with the canonical .NET workflow template, which installs fonts with `sudo apt install` and no consent flag.
   - The rule pinning external actions to a full commit SHA conflicts with the canonical workflow templates, which reference non-exempt actions by version tag, and one by `latest`.
-  - The rules declaring `read` and `write` permission scopes at job level conflict with the canonical Bash workflow template and the Android, .NET, Electron, and mod GitHub Release templates, which declare them at workflow level.
-  - The rule prohibiting the expansion of externally controlled values in `run:` scripts conflicts with the canonical Android, .NET, and NuGet GitHub Release templates, which expand `github.event.release.tag_name` directly.
+  - The rules declaring `read` and `write` permission scopes at job level conflict with the canonical Bash workflow template and the Kotlin Android, .NET, .NET for Android, Electron, and mod GitHub Release templates, which declare them at workflow level.
+  - The rule prohibiting the expansion of externally controlled values in `run:` scripts conflicts with the canonical Kotlin Android, .NET, .NET for Android, and NuGet GitHub Release templates, which expand `github.event.release.tag_name` directly.
   - The rule prohibiting redirects from HTTPS to HTTP conflicts with the canonical .NET GitHub Release template, which pipes `wget` into `bash` without `--max-redirect=0`.
   - The template fidelity contract requires byte-for-byte template content, so retain each canonical occurrence and report it; outside template-fidelity scope, apply the rules in full.
 

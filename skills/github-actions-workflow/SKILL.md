@@ -61,13 +61,14 @@ All resource paths above are relative to the skill directory `skills/github-acti
 | NuGet.org release | `nuget-release.yml` | `templates/nuget-release.yml` | `rules/nuget-release.md` |
 | GitHub Release (compilable .NET project) | `github-release.yml` | `templates/github-release-dotnet.yml` | `rules/github-release-dotnet.md` |
 | GitHub Release (NuGet package) | `github-release.yml` | `templates/github-release-nuget.yml` | `rules/github-release-nuget.md` |
-| GitHub Release (Android project) | `github-release.yml` | `templates/github-release-android.yml` | `rules/github-release-android.md` |
+| GitHub Release (Kotlin Android project) | `github-release.yml` | `templates/github-release-kotlin-android.yml` | `rules/github-release-kotlin-android.md` |
+| GitHub Release (.NET for Android project) | `github-release.yml` | `templates/github-release-dotnet-android.yml` | `rules/github-release-dotnet-android.md` |
 | GitHub Release (Electron project) | `github-release.yml` | `templates/github-release-electron.yml` | `rules/github-release-electron.md` |
 | GitHub Release (content-only or packaged repository) | `github-release.yml` | `templates/github-release-mod.yml` | `rules/github-release-mod.md` |
 | Steam Workshop | `steam-workshop-release.yml` | `templates/steam-workshop-release.yml` | `rules/steam-workshop-release.md` |
 | Release assets | `release-assets.yml` | — (no canonical template) | `rules/release-assets.md` |
 
-`github-release.yml` has five mutually exclusive templates; select exactly one from evidence. `security.yml` has three mutually exclusive templates (`security-dotnet.yml`, `security-android.yml`, and `security-python.yml`); select exactly one from evidence. Use `security-python.yml` for Python repositories, `security-dotnet.yml` for .NET repositories, and `security-android.yml` for Android projects that build an APK through Gradle. `github-release-mod.yml` covers content-only or packaged repositories — game mods, asset packs, and the like — whose distributable content is committed rather than compiled. For `release-assets.yml` and any other workflow, use the general Actions instruction and repository evidence, preserve existing behaviour, and document the workflow from its actual YAML rather than inventing a template.
+`github-release.yml` has six mutually exclusive templates; select exactly one from evidence. Use `github-release-kotlin-android.yml` for Kotlin Android projects that build an APK through `./gradlew`, and `github-release-dotnet-android.yml` for .NET for Android projects that build a release APK through `dotnet publish` and the `android` workload. `security.yml` has three mutually exclusive templates (`security-dotnet.yml`, `security-android.yml`, and `security-python.yml`); select exactly one from evidence. Use `security-python.yml` for Python repositories, `security-dotnet.yml` for .NET repositories, and `security-android.yml` for Android projects that build an APK through Gradle. `github-release-mod.yml` covers content-only or packaged repositories — game mods, asset packs, and the like — whose distributable content is committed rather than compiled. For `release-assets.yml` and any other workflow, use the general Actions instruction and repository evidence, preserve existing behaviour, and document the workflow from its actual YAML rather than inventing a template.
 
 ## Validation Pipeline (MANDATORY — NO SHORTCUTS)
 
@@ -153,7 +154,8 @@ cat generated_dotnet.yml | python3 skills/github-actions-workflow/validate_githu
 
 # Disambiguate the shared github-release.yml output
 python3 skills/github-actions-workflow/validate_github_actions.py --variant nuget /path/to/repo github-release.yml generated_github_release.yml
-python3 skills/github-actions-workflow/validate_github_actions.py --variant android /path/to/repo github-release.yml generated_github_release.yml
+python3 skills/github-actions-workflow/validate_github_actions.py --variant kotlin-android /path/to/repo github-release.yml generated_github_release.yml
+python3 skills/github-actions-workflow/validate_github_actions.py --variant dotnet-android /path/to/repo github-release.yml generated_github_release.yml
 python3 skills/github-actions-workflow/validate_github_actions.py --variant electron /path/to/repo github-release.yml generated_github_release.yml
 python3 skills/github-actions-workflow/validate_github_actions.py --variant mod /path/to/repo github-release.yml generated_github_release.yml
 

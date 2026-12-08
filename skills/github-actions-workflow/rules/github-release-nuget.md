@@ -6,7 +6,7 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 
 ### Generation Contract
 
-1. Use this template only for repositories that host a NuGet package. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For an Android project that builds an APK release artefact through Gradle, use `rules/github-release-android.md` instead.
+1. Use this template only for repositories that host a NuGet package. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For a Kotlin Android project that builds an APK release artefact through Gradle, use `rules/github-release-kotlin-android.md` instead. For a .NET for Android project that builds a release APK through `dotnet publish`, use `rules/github-release-dotnet-android.md` instead.
 2. Use an exact copy of `templates/github-release-nuget.yml`; preserve the workflow `name`, triggers, job, permissions, steps, action versions, indentation, and whitespace layout.
 3. The template must remain exactly as written, with only this exception:
    - `[[NUGET_PACKAGE_NAME]]` is replaced with the NuGet package ID.

@@ -1,4 +1,4 @@
-Generate or revise `.github/workflows/github-release.yml` using `templates/github-release-android.yml`.
+Generate or revise `.github/workflows/github-release.yml` using `templates/github-release-kotlin-android.yml`.
 
 ## Strict Template Fidelity Mode (Default)
 
@@ -6,8 +6,8 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 
 ### Generation Contract
 
-1. Use this template only for Android projects that build an APK release artefact through Gradle. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For a repository that hosts a NuGet package, use `rules/github-release-nuget.md` instead.
-2. Use an exact copy of `templates/github-release-android.yml`; preserve the workflow `name`, triggers, permissions, job, steps, action versions, indentation, and whitespace layout.
+1. Use this template only for Kotlin Android projects that build an APK release artefact through Gradle. For a .NET for Android project that builds a release APK through `dotnet publish`, use `rules/github-release-dotnet-android.md` instead. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For a repository that hosts a NuGet package, use `rules/github-release-nuget.md` instead.
+2. Use an exact copy of `templates/github-release-kotlin-android.yml`; preserve the workflow `name`, triggers, permissions, job, steps, action versions, indentation, and whitespace layout.
 3. The template must remain exactly as written, with only the placeholders replaced.
 4. Keep the `temurin` distribution, the `gradle/actions/setup-gradle` step, and the `--no-daemon` flag exactly as written.
 5. The `contents: write` permission is required to publish release assets and must remain.

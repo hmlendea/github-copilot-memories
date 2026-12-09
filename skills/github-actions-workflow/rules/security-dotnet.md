@@ -23,19 +23,19 @@ Strict fidelity applies to every `security.yml` creation or revision and overrid
 1. Use this template only for .NET repositories. For an Android project that builds an APK through Gradle, use `rules/security-android.md` instead. For a Python repository, use `rules/security-python.md` instead.
 2. Use an exact copy of `templates/security-dotnet.yml`; preserve the workflow `name`, triggers, job, permissions, steps, action versions, indentation, and whitespace layout.
 3. The template must remain exactly as written, with only this exception:
-   - `[[DOTNET_VERSION]]` is replaced with the actual .NET version used in the repository.
+   - `[[DOTNET_PROJECT_PATH]]` is replaced with the repository-relative path of the primary project file whose `TargetFramework` determines the .NET version; the `Determine the .NET version` step derives the version from that file.
 4. The `security-events` permission must be `write`. The CodeQL `analyze` action uploads SARIF results to GitHub Code Scanning, and that upload requires the `security-events: write` scope. With `security-events: read`, the upload fails on `push` and `schedule` runs with `Resource not accessible by integration`, while `pull_request` runs still complete. GitHub's own CodeQL workflow therefore grants `security-events: write`.
 
 ### Placeholders
 
 | Placeholder | Replacement |
 |-------------|-------------|
-| `[[DOTNET_VERSION]]` | The actual .NET version used in the repository. |
+| `[[DOTNET_PROJECT_PATH]]` | The repository-relative path of the primary project file whose `TargetFramework` determines the .NET version (for example `NuciCraft.API/NuciCraft.API.csproj`). |
 
 ### Failure Behaviour
 
 - Private or internal repository → refuse, explain that CodeQL requires the repository to be public, and create nothing.
-- If the repository .NET version cannot be determined from evidence, cease generation and ask one concise clarification question. Never downgrade the `security-events` permission below `write`.
+- If the primary project path cannot be determined from evidence, cease generation and ask one concise clarification question. Never downgrade the `security-events` permission below `write`.
 
 ### Mandatory Validation Before Final Output
 
@@ -44,6 +44,7 @@ Strict fidelity applies to every `security.yml` creation or revision and overrid
 - The workflow `name` is `Security`.
 - Triggers are `push`, `pull_request` on `master`, and a weekly `schedule`.
 - The `security-scan` job grants `security-events: write` and `contents: read`, and runs on `ubuntu-latest`.
+- `actions/setup-dotnet@v5` is used with `${{ steps.dotnet.outputs.version }}.x`, derived from `[[DOTNET_PROJECT_PATH]]` by the `Determine the .NET version` step.
 - Steps restore dependencies, check for vulnerable packages, run CodeQL `init@v4` for `csharp`, build, and run CodeQL `analyze@v4`.
 - Every fixed template line is present verbatim; no placeholder or reformatted line remains.
 - No secret, credential, or personal datum is exposed.

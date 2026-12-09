@@ -14,6 +14,8 @@ applyTo: "**/*.{cs}"
 
 ### Using Directives
 - Place all `using` directives above and outside the namespace.
+- Add only the `using` directives the file needs; never leave a speculative or previously required directive in place after the code that used it is removed.
+- Resolve every `IDE0005` (`Using directive is unnecessary`) warning, including those surfaced as a build warning, an error, or an IDE diagnostic. A change is complete only when the affected files produce no `IDE0005` diagnostic; verify with the focused build or IDE diagnostics before reporting completion, and report any that remain.
 - No inline fully qualified types, including BCL types. Add a `using` and use the short name (e.g. `using System;` plus `Enum`, not `System.Enum`).
 - Group `using` directives in this order: `System.*`; `Microsoft.*`; third-party, one group per alphabetically ordered package root; current solution. Alphabetise within groups and place one blank line between groups.
 - Exactly one blank line between final `using` and namespace.

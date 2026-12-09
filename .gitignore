@@ -1,9 +1,9 @@
 /*/
 
 !agents/
-!skills/
-!intructions/
 !hooks/
+!instructions/
+!skills/
 
 skills/.system/
 

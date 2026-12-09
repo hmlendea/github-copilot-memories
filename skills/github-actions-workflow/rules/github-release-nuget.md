@@ -8,7 +8,8 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 
 1. Use this template only for repositories that host a NuGet package. For a compilable .NET project that builds release assets, use `rules/github-release-dotnet.md` instead. For a Kotlin Android project that builds an APK release artefact through Gradle, use `rules/github-release-kotlin-android.md` instead. For a .NET for Android project that builds a release APK through `dotnet publish`, use `rules/github-release-dotnet-android.md` instead.
 2. Use an exact copy of `templates/github-release-nuget.yml`; preserve the workflow `name`, triggers, job, permissions, steps, action versions, indentation, and whitespace layout.
-3. The template must remain exactly as written, with only this exception:
+3. The template must remain exactly as written, with only these exceptions:
+   - `[[DOTNET_PROJECT_PATH]]` is replaced with the repository-relative path of the primary project file whose `TargetFramework` determines the .NET version; the `Determine the .NET version` step derives the version from that file.
    - `[[NUGET_PACKAGE_NAME]]` is replaced with the NuGet package ID.
 4. The `contents: write` permission is required to upload the package to the GitHub Release and must remain.
 
@@ -16,11 +17,12 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 
 | Placeholder | Replacement |
 |-------------|-------------|
+| `[[DOTNET_PROJECT_PATH]]` | The repository-relative path of the primary project file whose `TargetFramework` determines the .NET version (for example `NuciCraft.API/NuciCraft.API.csproj`). |
 | `[[NUGET_PACKAGE_NAME]]` | The NuGet package ID. |
 
 ### Failure Behaviour
 
-- If the NuGet package ID cannot be determined from evidence, cease generation and ask one concise clarification question. Never invent a package identifier.
+- If the primary project path or the NuGet package ID cannot be determined from evidence, cease generation and ask one concise clarification question. Never invent a path or package identifier.
 
 ### Mandatory Validation Before Final Output
 
@@ -28,6 +30,7 @@ Strict fidelity applies to every `github-release.yml` creation or revision and o
 - The workflow `name` is `GitHub Release` and triggers on published releases.
 - The `pack` job grants `contents: write` and runs on `ubuntu-latest`.
 - The job restores, packs, computes the SHA256 checksum, uploads the package with `gh release upload`, and appends the checksum to the release notes through `actions/github-script@v7`.
+- `actions/setup-dotnet@v5` is used with `${{ steps.dotnet.outputs.version }}.x`, derived from `[[DOTNET_PROJECT_PATH]]` by the `Determine the .NET version` step.
 - Every fixed template line is present verbatim; no placeholder or reformatted line remains.
 - No secret value, credential, or personal datum is exposed.
 

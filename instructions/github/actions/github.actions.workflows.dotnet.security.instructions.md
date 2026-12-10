@@ -17,9 +17,10 @@ gh api repos/<owner>/<repo> --jq .visibility   # must return "public"
 
 GitHub Code Scanning requires a public repository (or GitHub Enterprise Cloud with GitHub Advanced Security). If the repository is `private` or `internal`, or its visibility cannot be confirmed, **refuse** to create or revise `security.yml` and explain that CodeQL requires the repository to be public. Do not create a partial workflow.
 
-The template must remain exactly as written, with only this exception:
+The template must remain exactly as written, with only these exceptions:
 
 - `[[DOTNET_PROJECT_PATH]]` must be replaced with the repository-relative path of the primary project file whose `TargetFramework` determines the .NET version; the `Determine the .NET version` step derives `dotnet-version` from that file.
+- Include the template's `Install the Android workload` step when the solution contains a .NET Android project; otherwise remove that step and its adjacent guidance comment in their entirety. This step must precede `Restore dependencies`.
 
 The `security-events` permission must be `write`. The CodeQL `analyze` action uploads SARIF results to GitHub Code Scanning, and that upload requires the `security-events: write` scope. With `security-events: read`, the upload fails on `push` and `schedule` runs with `Resource not accessible by integration`, while `pull_request` runs still complete. GitHub's own CodeQL workflow therefore grants `security-events: write`.
 

@@ -22,8 +22,9 @@ Strict fidelity applies to every `security.yml` creation or revision and overrid
 
 1. Use this template only for .NET repositories. For an Android project that builds an APK through Gradle, use `rules/security-android.md` instead. For a Python repository, use `rules/security-python.md` instead.
 2. Use an exact copy of `templates/security-dotnet.yml`; preserve the workflow `name`, triggers, job, permissions, steps, action versions, indentation, and whitespace layout.
-3. The template must remain exactly as written, with only this exception:
+3. The template must remain exactly as written, with only these exceptions:
    - `[[DOTNET_PROJECT_PATH]]` is replaced with the repository-relative path of the primary project file whose `TargetFramework` determines the .NET version; the `Determine the .NET version` step derives the version from that file.
+   - The `Install the Android workload` step is included only when the solution contains a .NET Android project. Otherwise, remove that step and its adjacent guidance comment in their entirety. Place the step immediately before `Restore dependencies`.
 4. The `security-events` permission must be `write`. The CodeQL `analyze` action uploads SARIF results to GitHub Code Scanning, and that upload requires the `security-events: write` scope. With `security-events: read`, the upload fails on `push` and `schedule` runs with `Resource not accessible by integration`, while `pull_request` runs still complete. GitHub's own CodeQL workflow therefore grants `security-events: write`.
 
 ### Placeholders

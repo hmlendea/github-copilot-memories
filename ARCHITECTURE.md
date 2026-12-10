@@ -12,6 +12,7 @@ This document describes the current architecture of the GitHub Copilot Memories 
   - [Instruction Files](#instruction-files)
   - [Skills](#skills)
   - [Agents](#agents)
+  - [Installation Scripts](#installation-scripts)
   - [Hooks](#hooks)
   - [Codex Entry Point](#codex-entry-point)
 - [Dependency Direction and Rules](#dependency-direction-and-rules)
@@ -229,6 +230,20 @@ Boundary rules:
 - Agents must not pin a model; the user selects the model and reasoning effort.
 - Agents must declare their tool restrictions explicitly.
 
+### Installation Scripts
+
+Paths:
+- `scripts/install.ps1`
+- `scripts/install.sh`
+
+Responsibilities:
+- Detect supported Copilot and Codex hosts on the current operating system.
+- Create or replace links into each detected agent home without modifying repository content.
+
+Boundary rules:
+- Scripts must move existing real destinations aside as `.backup` paths before linking.
+- Scripts must not overwrite repository files or expose credentials.
+
 ### Hooks
 
 Paths:
@@ -275,11 +290,11 @@ The principal dependency rules are:
 
 ## 🚀 Deployment and Operations
 
-The repository is deployed through GitHub. Users install it by cloning the repository and creating symbolic links to their user-profile directories. There is no build step, no persistent state, and no operational deployment.
+The repository is deployed through GitHub. Users install it by cloning the repository and running the operating-system installer, which detects supported Copilot and Codex hosts and creates symbolic links in their agent home directories. VS Code discovers the linked instruction and agent directories without modifying its managed profile directories. There is no build step, no persistent state, and no operational deployment.
 
 | Concern | Current Design | Architectural Consequence |
 |---------|----------------|---------------------------|
-| Distribution | Git clone and symbolic links | Users must keep the clone in place because links point to it |
+| Distribution | Git clone and OS-specific installer scripts | Users must keep the clone in place because agent-home links point to it |
 | Activation | `applyTo` globs and descriptions | Instructions are selected automatically by file path and context |
 | Skill discovery | Skill descriptions | Full procedures load only for relevant tasks |
 | Agent selection | Agent picker | Agents are opt-in and do not pin a model |
@@ -287,7 +302,7 @@ The repository is deployed through GitHub. Users install it by cloning the repos
 
 ## ✅ Testing and Verification
 
-The repository contains no executable tests. The `hooks/` directory includes a test file (`litellm-instruction-gate.test.cjs`) that validates the instruction-gate hook. The `skills/github-md-template-fidelity/` directory includes a validation script (`validate_github_md.py`) that checks template fidelity for generated GitHub markdown files in personal repositories owned by the current git user; `--force` asserts an explicit template request and bypasses the ownership scope. The `skills/github-actions-workflow/` directory includes a validation script (`validate_github_actions.py`) that checks template fidelity for generated GitHub Actions workflows under the same ownership scope, with `--force` asserting an explicit template request. The `skills/steam-workshop-page/` directory includes a validation script (`validate_steam_workshop_page.py`) that checks the fixed header and donate-banner blocks, the Steam link-filter wrapper, the BBCode-only constraint, placeholder clearance, and BBCode tag balance for generated Workshop page descriptions. The `.github/workflows/verification.yml` workflow executes the hook tests, checks the hook and validator scripts for syntax errors, validates every governed GitHub document against its template, and parses every workflow file; it sets the `--force` environment equivalents because the repository is a personal repository owned by the current git user. The `skills/ui-design-review/` directory includes a heuristic audit script (`design-audit.mjs`) that requires Playwright and exits with status 2 when high-severity findings exist.
+The repository contains executable tests. The `hooks/` directory includes a test file (`litellm-instruction-gate.test.cjs`) that validates the instruction-gate hook. The installation scripts are syntax-checked as part of local verification. The `skills/github-md-template-fidelity/` directory includes a validation script (`validate_github_md.py`) that checks template fidelity for generated GitHub markdown files in personal repositories owned by the current git user; `--force` asserts an explicit template request and bypasses the ownership scope. The `skills/github-actions-workflow/` directory includes a validation script (`validate_github_actions.py`) that checks template fidelity for generated GitHub Actions workflows under the same ownership scope, with `--force` asserting an explicit template request. The `skills/steam-workshop-page/` directory includes a validation script (`validate_steam_workshop_page.py`) that checks the fixed header and donate-banner blocks, the Steam link-filter wrapper, the BBCode-only constraint, placeholder clearance, and BBCode tag balance for generated Workshop page descriptions. The `.github/workflows/verification.yml` workflow executes the hook tests, checks the hook and validator scripts for syntax errors, validates every governed GitHub document against its template, and parses every workflow file; it sets the `--force` environment equivalents because the repository is a personal repository owned by the current git user. The `skills/ui-design-review/` directory includes a heuristic audit script (`design-audit.mjs`) that requires Playwright and exits with status 2 when high-severity findings exist.
 
 Execute the principal automated verification with:
 
@@ -301,7 +316,7 @@ python3 skills/github-actions-workflow/validate_github_actions.py . dotnet.yml .
 - **Content-only repository:** The repository does not host services, execute code, or process user data.
 - **No model pinning:** Agents must not pin a model; the user selects the model and reasoning effort.
 - **No secrets:** Instruction files must not reference external services or expose secrets.
-- **Symbolic links:** Users must keep the clone in place because links point to it.
+- **Symbolic links:** Users must keep the clone in place because Copilot-home links point to it.
 
 ## 📚 Related Documentation
 

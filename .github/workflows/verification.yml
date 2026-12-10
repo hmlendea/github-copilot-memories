@@ -41,8 +41,10 @@ jobs:
       - name: Verify hook behaviour
         run: node --test hooks/
 
-      - name: Verify instruction-gate syntax
-        run: node --check hooks/litellm-instruction-gate.cjs
+      - name: Verify instruction-gate and installer syntax
+        run: |
+          node --check hooks/litellm-instruction-gate.cjs
+          bash -n scripts/install.sh
 
       - name: Verify validator syntax
         run: python3 -m py_compile skills/github-md-template-fidelity/validate_github_md.py skills/github-actions-workflow/validate_github_actions.py skills/steam-workshop-page/validate_steam_workshop_page.py

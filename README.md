@@ -15,6 +15,7 @@ A curated collection of instruction files and skills that encode reusable coding
   - [Installation from Source](#installation-from-source)
     - [GitHub Copilot](#github-copilot)
     - [OpenAI Codex](#openai-codex)
+    - [All Supported Hosts](#all-supported-hosts)
 - [Configuration](#configuration)
 - [Integrations](#integrations)
 - [Privacy and Data](#privacy-and-data)
@@ -95,179 +96,29 @@ For Codex, start a new session in your project after installation. The global `A
 
 #### GitHub Copilot
 
-Install [Git](https://git-scm.com/) and [VS Code](https://code.visualstudio.com/) with the [GitHub Copilot Chat extension](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat). The commands link the shared library into the GitHub Copilot home (`~/.copilot`, which holds `skills`, `agents`, and `hooks`) and into the user profile of every installed VS Code flavour (`Code`, `Code - OSS`, and `Code - Insiders`). VS Code reads user-level instruction files from `<profile>/prompts/instructions` and prompt files from `<profile>/prompts`, so the commands link the repository `instructions` directory into that location.
-
-| Destination | Content | Consumed by |
-|-------------|---------|-------------|
-| `<profile>/prompts/instructions` | `instructions` | Instruction files, selected through `applyTo` and `description` |
-| `<profile>/agents` | `agents` | Custom agents, discovered from `*.agent.md` |
-| `~/.copilot/skills` | `skills` | On-demand skill procedures |
-| `~/.copilot/agents` | `agents` | Custom agent discovery through the GitHub Copilot home |
-| `~/.copilot/hooks` | `hooks` | Instruction-gate script referenced by the LiteLLM agent |
-
-The repository keeps its instruction files at `instructions/`, and no `prompts` directory is tracked. Where a profile already lacks `<profile>/prompts`, the commands create it, then link `instructions` into it, so VS Code finds the instruction files at `<profile>/prompts/instructions`. Any prompt file subsequently placed in `<profile>/prompts` is discovered as a slash command without further installation steps.
-
-Each command is idempotent: it creates the parent directories first and replaces any existing link at the destination, so the commands can be re-run after moving the clone. A destination that is a regular directory rather than a link is moved aside as a `.backup` sibling, because the link commands do not overwrite it. When a destination already holds a link, the commands replace it in place rather than creating a link inside the target, so re-running them never nests `prompts/prompts`, `skills/skills`, `agents/agents`, or `hooks/hooks` inside the clone.
-
-Create the links with an absolute, existing source path, because a relative or non-existent source such as `$PWD/instructions` evaluated outside the clone root resolves to the wrong location and produces `No such file or directory`.
-
-On Linux:
-
-```bash
-# Clone (skip if the clone already exists), then enter it
-if [ ! -d github-copilot-memories ]; then
-  git clone https://github.com/hmlendea/github-copilot-memories.git
-fi
-cd github-copilot-memories
-
-# Validate the clone root, so links never point at the wrong location
-if [ ! -d "${PWD}/instructions" ] || [ ! -d "${PWD}/skills" ]; then
-  echo "Run these commands from the github-copilot-memories clone." >&2
-else
-  # GitHub Copilot home: skills, custom agents, and hooks
-  mkdir -p "${HOME}/.copilot"
-  ln -sfn "${PWD}/skills" "${HOME}/.copilot/skills"
-  ln -sfn "${PWD}/agents" "${HOME}/.copilot/agents"
-  ln -sfn "${PWD}/hooks" "${HOME}/.copilot/hooks"
-
-  # VS Code user profile: instruction files and custom agents
-  for VS_CODE_FLAVOUR in 'Code' 'Code - OSS' 'Code - Insiders'; do
-    VS_CODE_PROFILE="${HOME}/.config/${VS_CODE_FLAVOUR}/User"
-    if [ -d "${VS_CODE_PROFILE}" ]; then
-      mkdir -p "${VS_CODE_PROFILE}/prompts"
-      if [ -e "${VS_CODE_PROFILE}/prompts/instructions" ] && [ ! -L "${VS_CODE_PROFILE}/prompts/instructions" ]; then
-        mv "${VS_CODE_PROFILE}/prompts/instructions" "${VS_CODE_PROFILE}/prompts/instructions.backup"
-      fi
-      ln -sfn "${PWD}/instructions" "${VS_CODE_PROFILE}/prompts/instructions"
-      ln -sfn "${PWD}/agents" "${VS_CODE_PROFILE}/agents"
-    fi
-  done
-fi
-```
-
-On macOS:
-
-```bash
-# Clone (skip if the clone already exists), then enter it
-if [ ! -d github-copilot-memories ]; then
-  git clone https://github.com/hmlendea/github-copilot-memories.git
-fi
-cd github-copilot-memories
-
-# Validate the clone root, so links never point at the wrong location
-if [ ! -d "${PWD}/instructions" ] || [ ! -d "${PWD}/skills" ]; then
-  echo "Run these commands from the github-copilot-memories clone." >&2
-else
-  # GitHub Copilot home: skills, custom agents, and hooks
-  mkdir -p "${HOME}/.copilot"
-  ln -sfn "${PWD}/skills" "${HOME}/.copilot/skills"
-  ln -sfn "${PWD}/agents" "${HOME}/.copilot/agents"
-  ln -sfn "${PWD}/hooks" "${HOME}/.copilot/hooks"
-
-  # VS Code user profile: instruction files and custom agents
-  for VS_CODE_FLAVOUR in 'Code' 'Code - OSS' 'Code - Insiders'; do
-    VS_CODE_PROFILE="${HOME}/Library/Application Support/${VS_CODE_FLAVOUR}/User"
-    if [ -d "${VS_CODE_PROFILE}" ]; then
-      mkdir -p "${VS_CODE_PROFILE}/prompts"
-      if [ -e "${VS_CODE_PROFILE}/prompts/instructions" ] && [ ! -L "${VS_CODE_PROFILE}/prompts/instructions" ]; then
-        mv "${VS_CODE_PROFILE}/prompts/instructions" "${VS_CODE_PROFILE}/prompts/instructions.backup"
-      fi
-      ln -sfn "${PWD}/instructions" "${VS_CODE_PROFILE}/prompts/instructions"
-      ln -sfn "${PWD}/agents" "${VS_CODE_PROFILE}/agents"
-    fi
-  done
-fi
-```
-
-On Windows, use an Administrator Command Prompt:
-
-```batch
-rem Clone (skip if the clone already exists), then enter it
-if not exist github-copilot-memories git clone https://github.com/hmlendea/github-copilot-memories.git
-cd github-copilot-memories
-
-rem Validate the clone root, so links never point at the wrong location
-if not exist "%CD%\instructions" (
-  echo Run these commands from the github-copilot-memories clone.
-) else (
-
-rem GitHub Copilot home: skills, custom agents, and hooks
-if not exist "%USERPROFILE%\.copilot" mkdir "%USERPROFILE%\.copilot"
-if exist "%USERPROFILE%\.copilot\skills" rmdir "%USERPROFILE%\.copilot\skills"
-if exist "%USERPROFILE%\.copilot\agents" rmdir "%USERPROFILE%\.copilot\agents"
-if exist "%USERPROFILE%\.copilot\hooks" rmdir "%USERPROFILE%\.copilot\hooks"
-mklink /D "%USERPROFILE%\.copilot\skills" "%CD%\skills"
-mklink /D "%USERPROFILE%\.copilot\agents" "%CD%\agents"
-mklink /D "%USERPROFILE%\.copilot\hooks" "%CD%\hooks"
-
-rem VS Code user profile: instruction files and custom agents
-if exist "%APPDATA%\Code\User" (
-  if not exist "%APPDATA%\Code\User\prompts" mkdir "%APPDATA%\Code\User\prompts"
-  if exist "%APPDATA%\Code\User\prompts\instructions" rmdir "%APPDATA%\Code\User\prompts\instructions"
-  if exist "%APPDATA%\Code\User\agents" rmdir "%APPDATA%\Code\User\agents"
-  mklink /D "%APPDATA%\Code\User\prompts\instructions" "%CD%\instructions"
-  mklink /D "%APPDATA%\Code\User\agents" "%CD%\agents"
-)
-if exist "%APPDATA%\Code - OSS\User" (
-  if not exist "%APPDATA%\Code - OSS\User\prompts" mkdir "%APPDATA%\Code - OSS\User\prompts"
-  if exist "%APPDATA%\Code - OSS\User\prompts\instructions" rmdir "%APPDATA%\Code - OSS\User\prompts\instructions"
-  if exist "%APPDATA%\Code - OSS\User\agents" rmdir "%APPDATA%\Code - OSS\User\agents"
-  mklink /D "%APPDATA%\Code - OSS\User\prompts\instructions" "%CD%\instructions"
-  mklink /D "%APPDATA%\Code - OSS\User\agents" "%CD%\agents"
-)
-if exist "%APPDATA%\Code - Insiders\User" (
-  if not exist "%APPDATA%\Code - Insiders\User\prompts" mkdir "%APPDATA%\Code - Insiders\User\prompts"
-  if exist "%APPDATA%\Code - Insiders\User\prompts\instructions" rmdir "%APPDATA%\Code - Insiders\User\prompts\instructions"
-  if exist "%APPDATA%\Code - Insiders\User\agents" rmdir "%APPDATA%\Code - Insiders\User\agents"
-  mklink /D "%APPDATA%\Code - Insiders\User\prompts\instructions" "%CD%\instructions"
-  mklink /D "%APPDATA%\Code - Insiders\User\agents" "%CD%\agents"
-)
-)
-```
-
-The `instructions` link resolves to the repository `instructions/` directory at `<profile>/prompts/instructions`, which is the location VS Code expects for user-level instruction files. Custom agents are discovered from the `agents` directory of the VS Code user profile, which is why the profile loop links it alongside `prompts`. The `~/.copilot/agents` link covers agent discovery through the GitHub Copilot home, and the `skills` link is optional when only instruction files and custom agents are required. The [hooks directory](hooks/) link is required by the LiteLLM agent, whose definition invokes `~/.copilot/hooks/litellm-instruction-gate.cjs`. The profile loop links only VS Code flavours whose user profile already exists, so installing a single flavour is sufficient.
-
-After installation, reload the VS Code window and confirm the installation:
-
-- Open the agent picker and locate **Token Saver** and **LiteLLM**.
-- Print each resolved destination, which must point inside the clone, for example with `readlink -f "${HOME}/.config/Code - OSS/User/agents"` and `readlink -f "${HOME}/.config/Code - OSS/User/prompts/instructions"`.
-
-The links store the directory the commands ran from, so a link that does not resolve inside the clone means the commands ran from the wrong directory. The usual symptom is a destination that resolves into the home directory, such as `agents -> /home/<user>/agents`, which happens when the commands run from `$HOME` or another directory that happens to contain folders named like the clone's. That is why the commands validate the working directory before creating any link, and why a refusal message is preferable to a silently wrong link. To repair the links, run the install commands again from the clone root: each `ln -sfn` replaces the stale link in place, and the guard moves any real `prompts/instructions` directory aside as `instructions.backup` first. If a link instead resolves to a nested path such as `skills/skills`, an earlier run created a link inside the target directory, and that stray link must be removed before the correct link is created.
+Install [Git](https://git-scm.com/) and [VS Code](https://code.visualstudio.com/) with the [GitHub Copilot Chat extension](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat), or install the Copilot CLI. The installer detects VS Code, Code - OSS, Code - Insiders, VSCodium, and the Copilot CLI, then links the shared library into `~/.copilot`.
 
 #### OpenAI Codex
 
-Install [Git](https://git-scm.com/) and [Codex](https://developers.openai.com/codex/quickstart/). Use an existing clone or clone this repository, then run the link commands from its root. Keep the clone in place because the links point to it.
+Install [Git](https://git-scm.com/) and [Codex](https://developers.openai.com/codex/quickstart/). The installer detects Codex and links the shared library into `~/.codex`, or into `$CODEX_HOME` when set.
 
-The commands install [user-level skills](https://learn.chatgpt.com/docs/build-skills) in `~/.codex/skills` and [global instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md) in `~/.codex/AGENTS.md`, or in `$CODEX_HOME` when set. The linked [codex/AGENTS.md](codex/AGENTS.md) selects relevant instruction files through `applyTo` and `description`.
+#### All Supported Hosts
 
-The destination `skills`, `AGENTS.md`, and `instructions` paths must not already exist. Merge the supplied guidance into an existing `AGENTS.md` or `AGENTS.override.md`, and link individual skill folders if a skills directory already exists.
+Clone this repository, then run the installer for your operating system from the clone root. It is idempotent: existing links are replaced, while real destination files or directories are moved to a `.backup` sibling.
 
 On Linux or macOS:
 
 ```bash
-git clone https://github.com/hmlendea/github-copilot-memories.git
-cd github-copilot-memories
-codex_config_dir="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$codex_config_dir"
-ln -s "$PWD/skills" "$codex_config_dir/skills"
-ln -s "$PWD/codex/AGENTS.md" "$codex_config_dir/AGENTS.md"
-ln -s "$PWD/instructions" "$codex_config_dir/instructions"
+bash scripts/install.sh
 ```
 
-On Windows, use an Administrator Command Prompt:
+On Windows, run PowerShell:
 
-```batch
-git clone https://github.com/hmlendea/github-copilot-memories.git
-cd github-copilot-memories
-set "codex_config_dir=%USERPROFILE%\.codex"
-if defined CODEX_HOME set "codex_config_dir=%CODEX_HOME%"
-if not exist "%codex_config_dir%" mkdir "%codex_config_dir%"
-mklink /D "%codex_config_dir%\skills" "%CD%\skills"
-mklink "%codex_config_dir%\AGENTS.md" "%CD%\codex\AGENTS.md"
-mklink /D "%codex_config_dir%\instructions" "%CD%\instructions"
+```powershell
+.\scripts\install.ps1
 ```
 
-Start a new Codex session and ask it to summarise its active instructions and locate `$repository-orientation` to check discovery.
+The installer detects each available host and installs it automatically. To install a host that is not detected, use `--all`, `--copilot`, or `--codex` with `install.sh`, or `-All`, `-Copilot`, or `-Codex` with `install.ps1`. Reload VS Code or start a new agent session afterwards, and keep the clone in place because every link points inside it.
 
 ## ⚙️ Configuration
 
@@ -335,12 +186,13 @@ For the detailed description of how the application handles privacy and personal
 
 - [Git](https://git-scm.com/)
 - [Node.js](https://nodejs.org/), required by the instruction-gate hook tests
+- [PowerShell](https://learn.microsoft.com/powershell/), required by the Windows installer
 - [Python 3](https://www.python.org/downloads/), required by the template validators
 - [PyYAML](https://pypi.org/project/PyYAML/), required only to parse workflow files during verification
 
 ### Setup
 
-Clone the repository and create the user-profile links described under [Installation](#installation). Only the verification commands below need the listed requirements.
+Clone the repository and run the installer described under [Installation](#installation). Only the verification commands below need the listed requirements.
 
 ### Test
 
@@ -364,10 +216,11 @@ Validate a generated Steam Workshop page description against its template:
 python3 skills/steam-workshop-page/validate_steam_workshop_page.py --force . path/to/workshop-description.bbcode
 ```
 
-Validate the hook and validator scripts for syntax errors:
+Validate the hook, installer, and validator scripts for syntax errors:
 
 ```bash
 node --check hooks/litellm-instruction-gate.cjs
+bash -n scripts/install.sh
 python3 -m py_compile skills/github-md-template-fidelity/validate_github_md.py skills/github-actions-workflow/validate_github_actions.py skills/steam-workshop-page/validate_steam_workshop_page.py
 ```
 
@@ -389,8 +242,8 @@ The tracked project is content-focused. Instruction families are separated by la
 
 | Directory | Purpose |
 |-----------|---------|
-| `codex/` | Global Codex instructions that select relevant files from the shared library |
 | [agents/](agents/) | Opt-in custom agents for restricted-tool execution and semantic instruction-compliance audits |
+| `codex/` | Global Codex instructions that select relevant files from the shared library |
 | [hooks/](hooks/) | Runtime instruction-read enforcement used by the LiteLLM agent |
 | `instructions/common/` | Shared coding, naming, error-handling, security and privacy, test-design, documentation, and skill-frontmatter principles |
 | `instructions/csharp/` | C# language, project, testing, mapping, logging, MonoGame, and NuciXNA guidance |
@@ -409,6 +262,7 @@ The tracked project is content-focused. Instruction families are separated by la
 | `instructions/shell/` | Shell coding, naming, error-handling, and security conventions and security rules; the remaining Shell rules reside in the `shell-code-quality` skill |
 | `instructions/typescript/` | TypeScript coding, naming, and style conventions |
 | `instructions/xml/` | XML security guidance and security rules; the remaining XML rules reside in the `xml-code-quality` skill |
+| `scripts/` | Cross-platform installers for detected Copilot and Codex hosts |
 | `skills/` | On-demand procedures, templates, validators, and references |
 
 ## 🏗️ Architecture

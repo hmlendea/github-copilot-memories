@@ -3,6 +3,7 @@
 !agents/
 !hooks/
 !instructions/
+!scripts/
 !skills/
 
 skills/.system/

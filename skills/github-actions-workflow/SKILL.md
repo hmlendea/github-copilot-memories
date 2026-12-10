@@ -59,6 +59,7 @@ All resource paths above are relative to the skill directory `skills/github-acti
 | Python Security | `security.yml` | `templates/security-python.yml` | `rules/security-python.md` |
 | Nexus Mods | `nexus-mods-release.yml` | `templates/nexus-mods-release.yml` | `rules/nexus-mods-release.md` |
 | NuGet.org release | `nuget-release.yml` | `templates/nuget-release.yml` | `rules/nuget-release.md` |
+| PowerShell | `powershell.yml` | `templates/powershell.yml` | `rules/powershell.md` |
 | GitHub Release (compilable .NET project) | `github-release.yml` | `templates/github-release-dotnet.yml` | `rules/github-release-dotnet.md` |
 | GitHub Release (NuGet package) | `github-release.yml` | `templates/github-release-nuget.yml` | `rules/github-release-nuget.md` |
 | GitHub Release (Kotlin Android project) | `github-release.yml` | `templates/github-release-kotlin-android.yml` | `rules/github-release-kotlin-android.md` |

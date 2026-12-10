@@ -13,6 +13,7 @@ When creating or revising workflow files, use these canonical file names:
 - Android workflows: `android.yml`
 - Bash workflows: `bash.yml`
 - GitHub Release workflows: `github-release.yml`
+- PowerShell workflows: `powershell.yml`
 - Nexus Mods workflows: `nexus-mods-release.yml`
 - NuGet.org release workflows: `nuget-release.yml`
 - Python Security workflows: `security.yml`

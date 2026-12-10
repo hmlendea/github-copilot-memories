@@ -32,6 +32,7 @@ REQUIRED_TOP_LEVEL_KEYS = ("name:", "on:", "jobs:")
 # one output file (github-release.yml).
 TEMPLATE_MAP = {
     "bash.yml": ("bash.yml", "bash.yml", "bash.md"),
+    "powershell.yml": ("powershell.yml", "powershell.yml", "powershell.md"),
     "dotnet.yml": ("dotnet.yml", "dotnet.yml", "dotnet.md"),
     "android.yml": ("android.yml", "android.yml", "android.md"),
     "security-dotnet.yml": ("security-dotnet.yml", "security.yml", "security-dotnet.md"),

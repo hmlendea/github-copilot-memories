@@ -274,8 +274,21 @@ Never use real personal data, real credentials, or the details of the user, thei
 - `Zamolxis Entertainment`
 
 ### Dates
+- `1918-12-01`
+- `1989-12-25`
 - `2012-09-05`
 - `2020-05-21`
+- `2023-02-14`
+
+### Years
+- `1866`
+- `1918`
+- `1969`
+- `1989`
+- `1995`
+- `2012`
+- `2020`
+- `2023`
 
 ### Currency
 - Valid: `EUR`, `MDL`, `RON`

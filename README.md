@@ -224,15 +224,30 @@ bash -n scripts/install.sh
 python3 -m py_compile skills/github-md-template-fidelity/validate_github_md.py skills/github-actions-workflow/validate_github_actions.py skills/steam-workshop-page/validate_steam_workshop_page.py
 ```
 
+Lint the shell scripts with [ShellCheck](https://www.shellcheck.net/):
+
+```bash
+shopt -s globstar nullglob
+shellcheck **/*.sh --severity error
+```
+
+Lint the PowerShell scripts with [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer):
+
+```powershell
+Invoke-ScriptAnalyzer -Path . -Recurse -Include *.ps1, *.psm1, *.psd1 -Severity Error
+```
+
 ### Continuous Integration
 
-The [Verification workflow](.github/workflows/verification.yml) runs these checks on every push and pull request targeting `master`. Reproduce it locally with the commands above before opening a pull request.
+The [Verification workflow](.github/workflows/verification.yml) runs the tests and template checks on every push and pull request targeting `master`. The [Bash workflow](.github/workflows/bash.yml) lints the shell scripts, and the [PowerShell workflow](.github/workflows/powershell.yml) lints the PowerShell scripts. Reproduce them locally with the commands above before opening a pull request.
 
 ## ⚙️ GitHub Actions
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
-| [Verification](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/verification.yml) | Continuous verification | Runs the hook tests, checks script syntax, validates every governed GitHub document and workflow file, and verifies skill frontmatter |
+| [Bash](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/bash.yml) | Shell script linting | Lints every Bash script with ShellCheck at error severity |
+| [PowerShell](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/powershell.yml) | PowerShell script linting | Lints every PowerShell script with PSScriptAnalyzer at error severity |
+| [Verification](https://github.com/hmlendea/github-copilot-memories/blob/master/.github/workflows/verification.yml) | Continuous verification | Runs the hook tests, validates every governed GitHub document and workflow file, and verifies skill frontmatter |
 
 ## 🗂️ Project Structure
 

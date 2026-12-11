@@ -7,7 +7,7 @@ description: "Use when creating or editing an Old World mod, including ModInfo.x
 
 Apply when authoring or reviewing content for **Old World** (Mohawk Games, Unity).
 
-Source material: the [Old World Wiki Modding page](https://oldworldwiki.org/index.php/Modding), Dale's [Creating Old World Mods](https://dales.world/files/Creating%20Old%20World%20Mods.pdf), the [Mohawk Games modding page](https://mohawkgames.com/modding/), the linked Event Browser documentation, Event Modding Guide, Event Style Guide, Text Editing Cheat Sheet, Console Commands, Hotkey List, and Unit Modding Guide. Version-sensitive details require confirmation against the installed game, its Reference/XML files, current modding tools, and logs.
+Version-sensitive details require confirmation against the installed game, its Reference/XML files, current modding tools, and logs.
 
 ## Non-Negotiable Build Rules
 

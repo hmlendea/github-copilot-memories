@@ -1,35 +1,35 @@
 ---
 name: ui-design-review
-description: "Use when designing, building, reviewing, or repairing user interfaces, or when UI work must be verified before delivery. Covers accessibility, touch and interaction, performance, style selection, layout and responsive behaviour, typography and colour, animation, forms and feedback, navigation, and charts, with a prioritised rule set, a native and mobile pre-delivery checklist, and a browser-driven audit procedure that reports evidence-ranked findings."
+description: "Use when designing, redesigning, reviewing or repairing web, mobile, desktop or game interfaces. Covers art direction, DESIGN.md, design tokens, layout geometry, responsive design, typography, navigation, charts, forms, interface copy, uploads, loading states, motion, accessibility, HUDs, gamepad focus, input prompts, subtitles and rendered verification."
 ---
 
 # UI Design Review
 
-Prioritised, evidence-based procedure for assessing and repairing interface quality across web, mobile, and desktop. The rule set is ordered by user impact so review effort is allocated where it matters, and every finding must be grounded in something observed rather than assumed.
+Design and assess interfaces in order of user impact. Evaluate whether the operation works, whether the interface is accessible, and whether its visual direction is coherent. Ground defects in observations.
 
 ## Invocation
 
 Apply when the request concerns:
-- designing a new page, screen, or component, or choosing a colour, typography, spacing, or layout system;
-- reviewing or auditing an interface for accessibility, responsiveness, consistency, or perceived quality;
-- repairing a specific UI defect such as overflow, cramped tap targets, unclear states, or poor contrast;
-- implementing navigation, animation, responsive behaviour, chart rendering, or form feedback.
+- designing a page, screen or component, or establishing its visual system;
+- auditing accessibility, responsiveness, consistency or visual quality;
+- repairing overflow, undersized controls, unclear states or poor contrast;
+- implementing navigation, motion, responsive layout, charts, form responses or an in-game HUD, menu or prompt.
 
-Do not apply to backend logic, API or database design, non-visual performance work, infrastructure, or non-visual scripting, unless the change alters how something looks, moves, feels, or is interacted with.
+Do not apply to non-interface changes. Keep an audit non-mutating apart from review artefacts; a design plan does not implement changes. An isolated repair preserves the established identity and does not expand into a redesign.
 
 ## Rule Priorities
 
-Work from priority 1 downward; each priority subsumes the ones beneath it. Full rule text lives in `references/quick-reference.md` and loads on demand.
+Proceed in priority order. Consult the [full rule set](references/quick-reference.md) when a category requires detail. Web measurements in this table do not replace platform guidance for native or game interfaces.
 
 | Priority | Category | Impact | Key requirements | Anti-patterns |
 |---|---|---|---|---|
-| 1 | Accessibility | Critical | Contrast 4.5:1, alternative text, keyboard navigation, accessible names | Removing focus rings, icon-only controls without labels |
-| 2 | Touch and interaction | Critical | 44×44 pt or 48×48 dp minimum, 8 px minimum spacing, loading feedback | Hover-only interactions, zero-duration state changes |
+| 1 | Accessibility | Critical | Applicable contrast thresholds, text alternatives, keyboard navigation, accessible names | Concealed focus, unnamed controls |
+| 2 | Touch and interaction | Critical | Prompt visible response, platform-appropriate hit areas and spacing | Hover-only interactions, undersized controls |
 | 3 | Performance | High | Modern image formats, lazy loading, reserved space, layout stability | Layout thrashing, cumulative layout shift |
 | 4 | Style selection | High | Product-appropriate style, consistency, vector icons | Mixed flat and skeuomorphic styling, emoji as icons |
 | 5 | Layout and responsiveness | High | Mobile-first breakpoints, viewport declaration, no horizontal scroll | Fixed pixel containers, disabled zoom, horizontal scroll |
 | 6 | Typography and colour | Medium | 16 px base, 1.5 line height, semantic colour tokens | Body text below 12 px, grey on grey, raw hex values in components |
-| 7 | Animation | Medium | Context-appropriate timing, motion that conveys meaning, spatial continuity | One duration for every transition, animating width or height, no reduced-motion support |
+| 7 | Animation | Medium | Purposeful, interruptible motion with a reduced-motion alternative | Blocking input, gratuitous movement, uniform timing |
 | 8 | Forms and feedback | Medium | Visible labels, errors adjacent to the field, helper text, progressive disclosure | Placeholder-only labels, errors only at the top, overwhelming upfront |
 | 9 | Navigation | High | Predictable back behaviour, five or fewer bottom destinations, deep linking | Overloaded navigation, broken back behaviour, no deep links |
 | 10 | Charts and data | Low | Legends, tooltips, accessible colour | Colour as the sole carrier of meaning |
@@ -38,46 +38,37 @@ Work from priority 1 downward; each priority subsumes the ones beneath it. Full 
 
 ### Step 1: Establish Context
 
-Determine before assessing anything:
-- **Product type and audience** — the platform idiom and the expected interaction density.
-- **Technology stack** — read the manifest (`package.json`, `pubspec.yaml`, `composer.json`, `*.xcodeproj`, `Package.swift`, or Windows desktop project files). Never presume a stack; a wrong presumption misroutes every stack-specific recommendation.
-- **Platform** — web, native mobile, or desktop, because touch targets, safe areas, and gesture conventions differ.
-- **Reading direction** — right-to-left interfaces change icon mirroring, carousel direction, motion paths, and chart orientation.
+1. Establish the audience, operation, stack, platform, input methods, themes and reading direction. Inspect the project manifest or equivalent rather than presuming a toolkit. Define the supported sizes and the result, failure and recovery to verify.
+2. Read the applicable `DESIGN.md` or established design-system record in full. Without one, inherit the existing code tokens and components. Preserve the brand and unrelated revisions; resolve conflicts in favour of functionality and accessibility with the smallest necessary deviation.
+3. If an interface exists, observe its current render and operation before tracing component implementation. Use prior captures or source only when the runtime is unavailable; distinguish them from current observations.
 
-### Step 2: Review the Live Interface First
+### Step 2: Establish The Design Decisions
 
-When a running target exists, observe it before reading source. Screenshots, console output, and measured values are the primary evidence; source code explains a defect already observed. Read code only to explain or locate a fix.
+- For creation or redesign where identity is in scope, use [Art Direction And Page Composition](references/art-direction.md). Derive alternatives from the product and compose for the visitor's purpose; do not impose a house style by default.
+- For a shared design decision or alignment defect, use [Design Systems And Layout Geometry](references/design-system.md). Reuse semantic tokens; when an additional role is justified, revise its documentation and implementation together. Measure rendered geometry instead of adjusting isolated offsets.
+- For an altered operation, state, upload or transition, use [Interaction, Content And Motion](references/interaction-design.md). Specify observable success and recovery, use accessible controls, and preserve response and state under reduced motion.
+- For a HUD, game menu, subtitle or input prompt, use [Game Interfaces](references/game-interfaces.md). Define the relevant player states, input modes and viewing conditions prior to applying layout or interaction rules.
 
-1. **Baseline** — open the interface at a desktop viewport, confirm it renders, and record console errors, which frequently explain visual defects.
-2. **Interaction** — exercise the primary flow: click, open menus and dialogs, submit forms with valid and invalid input, toggle tabs and disclosures. Confirm that hover, active, disabled, loading, empty, and error states exist and differ, and that destructive actions are guarded.
-3. **Responsiveness** — inspect at 375, 768, 1024, 1440, and 1920 px, capturing each tier. Look for horizontal scroll, clipped or overlapping content, media that shrinks instead of reflowing, undersized targets, and navigation that fails to collapse.
-4. **Visual quality** — judge spacing rhythm, alignment, type scale, consistent radii, shadows and borders, image quality, and colour harmony.
-5. **Accessibility** — traverse the interface by keyboard only. Focus must be visible, ordered, and untrapped; headings must be sequential; every control must carry a name; contrast must meet 4.5:1 for body text and 3:1 for large text and non-text elements; reduced motion must be honoured.
-6. **Robustness** — stress with long strings, empty data, slow responses, and invalid input. Content must degrade gracefully rather than break the layout.
-7. **Health** — recheck the console and network for failed requests, missing assets, and oversized payloads.
+### Step 3: Run The Applicable Automated Checks
 
-### Step 3: Automated Heuristic Pass
-
-When a browser is available, run the bundled audit to obtain viewport screenshots and a baseline heuristic report before the manual pass:
+Run the applicable project checks. For web surfaces, when Playwright is available, use the [bundled audit](scripts/design-audit.mjs) for viewport screenshots and a heuristic report prior to manual verification:
 
 ```bash
 node skills/ui-design-review/scripts/design-audit.mjs --url http://localhost:3000 --out audit-output
 node skills/ui-design-review/scripts/design-audit.mjs --file ./index.html --out audit-output
 ```
 
-The script requires Playwright and no model context. It reports horizontal overflow, unsized media, small tap targets, missing focus indicators, missing accessible names, heading structure, viewport and language declarations, console errors, and an approximate contrast count. Contrast results are approximate: treat them as leads, never as a verdict. The script exits with status 2 when high-severity findings exist, so it can gate a pipeline.
+The script reports overflow, media dimensions, targets, focus indicators, accessible names, headings, viewport and language declarations, console errors and estimated contrast. Status 2 indicates high-severity results. Confirm heuristics manually; neither a clean result nor an accessibility tree establishes conformance.
 
-### Step 4: Stack-Specific Guidance
+### Step 4: Verify The Rendered Interface
 
-Apply the category requirements through the platform idiom of the detected stack, for example a native mobile toolkit, a component library with its own theming model, or a utility-first web framework. Do not transplant web rules into a native interface without checking the platform equivalents.
-
-### Step 5: Native and Mobile Checklist
-
-For native or mobile application interfaces, read `references/pro-rules.md` and complete its pre-delivery checklist before declaring the work finished.
+1. Exercise the principal operation, invalid input, pending and error states, recovery, and navigation with authorised test data. Review console and network errors where applicable. Do not indiscriminately activate live controls with side effects.
+2. Inspect layout, hierarchy and alignment under representative conditions. For a general web review, use 375, 768, 1024, 1440 and 1920 CSS px as an initial matrix; include supported extremes, zoom and stressed content. For a focused repair, select the affected conditions.
+3. Traverse by keyboard, checking focus order, visibility, names, state and expected exit. Measure applicable contrast pairs. Exercise reduced motion and relevant platform accessibility settings. Use [Rendered Interface Verification](references/rendered-interface.md) for precise criteria and platform evidence. For native and mobile applications, complete the [native and mobile checklist](references/pro-rules.md).
 
 ## Reporting
 
-Rank findings by severity and lead with the fix. Each finding states the observation, the principle it violates, and the remedy, in that order.
+Rank observations by severity and include the violated requirement, proposed correction and evidence. Use the actual viewport or device matrix in the report.
 
 ```
 ## Design Review — <page or URL>
@@ -93,11 +84,7 @@ Rank findings by severity and lead with the fix. Each finding states the observa
 ```
 
 Rules:
-- Report only what was observed. If the interface could not be opened, state this plainly and report the heuristic results alone.
+- Distinguish current observations, source-only assessments and unverified checks. State when the runtime or tools were unavailable.
 - Distinguish defects from preferences; only blockers and high findings justify withholding delivery.
 - State when a recommendation comes from general guidance rather than a verified match for the product and platform.
 - Never reproduce credentials, personal data, or private endpoints in findings or exported reports.
-
-## Attribution
-
-The rule set, the pre-delivery checklist, and the audit script derive from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), distributed under the MIT licence, Copyright (c) 2024 Next Level Builder. The prose is adapted to this repository's British English conventions. Rule identifiers retain their upstream form so findings remain traceable to that source.

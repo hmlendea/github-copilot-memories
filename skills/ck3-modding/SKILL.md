@@ -7,7 +7,7 @@ description: "Use when creating or editing a Crusader Kings III mod, or when wor
 
 Apply when authoring or reviewing content for **Crusader Kings III** (Paradox Development Studio, Clausewitz engine with the Jomini scripting layer).
 
-Source material: the [CK3 Wiki](https://ck3.paradoxwikis.com/Crusader_Kings_III_Wiki) pages `Modding`, `Modding: getting started`, `Mod structure`, `Mod file`, `Mod compatibility`, `Checksum`, `Scripting`, `Scopes`, `Effects`, `Triggers`, `Variables`, `Script values`, `Scripted effects`, `Scripted triggers`, `Event modding`, `Decisions modding`, `Interactions modding`, `Schemes modding`, `Activities modding`, `Story cycles modding`, `Struggle modding`, `Characters modding`, `Dynasties modding`, `History modding`, `Title modding`, `Trait modding`, `Culture modding`, `Religions modding`, `Governments modding`, `Holdings modding`, `Regiments modding`, `Lifestyles modding`, `Bookmarks modding`, `Defines`, `Modifiers`, `Localization`, `Customizable localization`, `Flavorization`, `Interface`, `Data types`, `Coat of arms modding`, `Graphical assets`, `3D models`, `Map modding`, `Terrain modding`, `Music modding`, `Sound modding`, `Fonts`, `Exporters`, `Console commands`, `Modding tools`, and `Mod troubleshooting`. Most pages are marked timeless or verified between 1.9 and 1.21; treat any unconfirmed detail as needing verification against the installed game files, the `script_docs` dumps, and the error log.
+Treat any unconfirmed detail as requiring verification against the installed game files, the `script_docs` dumps, and the error log.
 
 ## Non-Negotiable Build Rules
 

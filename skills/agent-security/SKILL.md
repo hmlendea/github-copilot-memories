@@ -570,13 +570,3 @@ This procedure examines code, configuration, documentation, and retrieved conten
 12. Sequential Tool Attack Chains and Context Amnesia in Agentic AI — arXiv:2603.12644
 13. Confused-Deputy Attacks and Cascading Failures in Long-Horizon Agent Workflows — arXiv:2603.12230
 14. fabraix/playground — Open-source AI agent red-team exploit library for validating agent permission boundaries and tool-use attack surface — https://github.com/fabraix/playground
-
-## Provenance
-
-Derived from `skills/ai-security/agent-security/SKILL.md` in [UnitOneAI/SecuritySkills](https://github.com/UnitOneAI/SecuritySkills) (MIT licence, version 1.0.2, author unitoneai), adapted to this repository's British English and Latin-ancestry vocabulary preferences, with Claude Code argument tokens, tool-allowlist and fork frontmatter, and repository-relative schema references removed or generalised to optional host resources.
-
-## Changelog
-
-- **1.0.2** — Upstream release: tri-layered FASA risk lens, context amnesia, sequential tool attack chains, confused-deputy behaviour, cascading long-horizon failures, and layered defence ordering.
-- **1.0.1** — Upstream release: assessment limitations section covering blind spots, false-positive risk, evidence requirements, and escalation rules.
-- **1.0.0** — Upstream initial release: seven-step agent architecture review covering permission model, least privilege, human-in-the-loop gates, blast radius, audit trail, rollback, and multi-agent trust boundaries.

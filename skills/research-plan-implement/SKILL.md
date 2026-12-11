@@ -1,11 +1,12 @@
 ---
 name: research-plan-implement
-description: "Use for non-trivial capabilities or changes. Separate investigation, planning, and implementation into three phases, each in a fresh session."
+description: "Use to implement a non-trivial capability from a specification or dependent tickets, with separate sessions for investigation, planning and implementation."
 ---
 
-Separate non-trivial work into three phases, each in a fresh session:
-- Investigation: collect context and relevant files, document findings and constraints in `PLAN.md`, then cease.
-- Planning: derive a precise ordered assignment list from `PLAN.md` alone, then cease.
-- Implementation: execute the assignment list in a fresh session, loading only the files it names, and validate each substantive step with `verify-before-continue`.
-- Trivial or single-file edits: implement directly; do not phase.
-Commence each phase only from the durable artefact, never from the prior transcript, and hand off between phases with `session-handoff`.
+For non-trivial changes, use a separate session for each phase. Implement trivial or single-file edits directly.
+
+1. **Investigation:** document evidence, relevant files and constraints in `PLAN.md`, then stop.
+2. **Planning:** derive an ordered set of assignments from `PLAN.md` alone. Record each slice's prerequisites, affected files, acceptance check and decisions reserved for the user, then stop.
+3. **Implementation:** use the plan, not the transcript. Load only the files it names. Select slices whose prerequisites have passed verification. Parallel execution is optional and requires independent change surfaces. Integrate and verify each result; only then treat its dependants as ready. For test-first changes use [test-design](../test-design/SKILL.md).
+
+Use [session-handoff](../session-handoff/SKILL.md) between phases and [verify-before-continue](../verify-before-continue/SKILL.md) after each substantive edit. Review the combined diff against the specification and applicable standards. Ticket closure, branch creation, commits and publication are separate operations requiring explicit authorisation.

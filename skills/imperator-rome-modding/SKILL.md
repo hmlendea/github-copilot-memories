@@ -7,7 +7,7 @@ description: "Use when creating or editing an Imperator Rome mod, or when workin
 
 Apply when authoring or reviewing content for **Imperator: Rome** (Paradox Development Studio, Clausewitz engine with the Jomini scripting layer).
 
-Source material: the [Imperator Wiki](https://imperator.paradoxwikis.com/Imperator_Wiki) pages `Modding`, `Mods`, `Mod_file`, `Effects`, `Triggers`, `Scopes`, `Variables`, `Script Values`, `Event modding`, `Decision modding`, `Country creation`, `Character modding`, `Culture modding`, `Religion modding`, `Government modding`, `Governor policy modding`, `Idea modding`, `Unit modding`, `Combat tactics modding`, `Province setup`, `Map modding`, `Localisation`, `GUI modding`, `Coat of arms modding`, `Genes modding`, `Defines`, and `Console commands`. Individual wiki pages are marked as last verified for game versions 1.0–1.5; treat any unconfirmed detail as needing verification against the installed game files.
+Treat any unconfirmed detail as requiring verification against the installed game files.
 
 ## Non-Negotiable Build Rules
 

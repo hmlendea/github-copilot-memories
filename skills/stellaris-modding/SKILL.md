@@ -7,7 +7,7 @@ description: "Use when creating or editing a Stellaris mod, or when working with
 
 Apply when authoring or reviewing content for **Stellaris** (Paradox Development Studio, Clausewitz engine).
 
-Source material: the [Stellaris Wiki](https://stellaris.paradoxwikis.com/Stellaris_Wiki) pages `Modding`, `Mods`, `Modding tutorial`, `Event modding`, `On actions`, `Effects`, `Triggers`, `Conditions`, `Scopes`, `Variables`, `Modifiers`, `Dynamic modding`, `Localisation modding`, `Interface modding`, `Map modding`, `Defines`, `Economy modding`, `AI modding`, `Building modding`, `Army modding`, `War modding`, `Anomalies modding`, `Ancestral Relics modding`, `Agenda modding`, `Bombardment Stance modding`, `Bypass modding`, `Flag modding`, `Font modding`, `Music modding`, `Portrait modding`, and `Console commands`. The wiki is version-tagged per section (most pages verified 3.0–4.2, achievements through 4.5); treat any unconfirmed detail as needing verification against the installed game files and the generated `logs/script_documentation/` dump.
+Treat any unconfirmed detail as requiring verification against the installed game files and the generated `logs/script_documentation/` dump.
 
 ## Non-Negotiable Build Rules
 

@@ -1,5 +1,5 @@
 ---
-description: "Use when creating or editing any skill file. Covers the frontmatter contract and the hard 1024-character description limit."
+description: "Use when authoring skills. Covers discovery, procedure placement and the 1024-character frontmatter limit."
 applyTo: "**/SKILL.md"
 ---
 
@@ -10,8 +10,11 @@ applyTo: "**/SKILL.md"
 - `description: ` value must be at most **1024 characters**, counted on the raw value as written between the quotes. This is a hard host limit; a longer description is a load error and makes the skill undiscoverable. Verify by measurement, never by estimation.
 - Quote the description as a single-line double-quoted scalar and escape nothing unnecessarily. Never use a multi-line or folded scalar.
 - An unquoted description fails to parse as soon as it contains `: ` or starts with a reserved YAML indicator, so quoting is mandatory, not stylistic. Verify that the frontmatter parses as YAML before finishing.
-- Put discovery keywords in the description and all procedure, examples, tables, and detail in the body or in `references/` files loaded on demand.
-- Prefer a uniform frontmatter shape across a family of related skills, so every file in that family is written and reviewed the same way.
+- Describe when to select the skill in terms the user would use. Place the procedure and its observable completion criterion in the body. For optional detail, link the reference at the decision that requires it and state when to consult it.
+- Before creating a skill, inspect the existing instructions, skills, agents, and references. Extend an existing home when its trigger and result match; use a scoped instruction for a rule that applies whenever its files change, a skill for an on-demand procedure, a reference for optional detail, and an agent for a distinct role or tool boundary.
+- Ensure each skill remains usable on its own: do not assume a companion skill or instruction has loaded. State when the user must load a companion skill, and retain the essential procedure and constraints needed to complete the skill's task.
+- Preserve fixed template prose, third-party licence text, quotations, public or external identifiers, and established names verbatim. Edit only the placeholders or conditional regions the governing contract permits.
+- Use consistent frontmatter within a family of related skills.
 
 ## Verification
 

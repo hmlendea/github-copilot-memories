@@ -29,8 +29,10 @@ A curated collection of instruction files and skills that encode reusable coding
   - [Directories](#directories)
 - [Architecture](#architecture)
 - [Roadmap](#roadmap)
+- [Documentation](#documentation)
 - [Contributing](#contributing)
 - [Code of Conduct](#code-of-conduct)
+- [Acknowledgements](#acknowledgements)
 - [Security](#security)
 - [Support](#support)
 - [Project Engagement](#project-engagement)
@@ -39,7 +41,7 @@ A curated collection of instruction files and skills that encode reusable coding
 ## ✨ Capabilities
 
 - Applies shared coding, naming, error-handling, security, and documentation principles across supported file types.
-- Provides specialised guidance for C#, HTML, Java, JavaScript, Kotlin, Python, TypeScript, shell scripts, XML, MethodScript, PolyGlot dictionaries, Markdown, MonoGame, and NuciXNA.
+- Provides specialised guidance for C#, HTML, Java, JavaScript, Kotlin, Python, Rust, TypeScript, shell scripts, XML, MethodScript, PolyGlot dictionaries, Markdown, MonoGame, and NuciXNA.
 - Generates evidence-based README, architecture, roadmap, privacy, security, and GitHub Actions documents from strict templates.
 - Assesses secrets handling, credential exposure, rotation, and vault integration against OWASP and NIST guidance.
 - Prevents secrets, credentials, personal data, system-specific details, and private agent configuration details from leaking into tracked files, commits, publications, or third-party requests through an always-on security instruction and the mandatory `leak-prevention` scan.
@@ -48,8 +50,10 @@ A curated collection of instruction files and skills that encode reusable coding
 - Assesses prompt injection risk in LLM-integrated applications against OWASP LLM01:2025 and MITRE ATLAS AML.T0051.
 - Reviews AI agent architectures against OWASP Agentic AI threats and NIST AI RMF 1.0, covering permissions, trust boundaries, and rollback.
 - Reviews and repairs user interfaces against a prioritised rule set covering accessibility, interaction, performance, layout, typography, animation, forms, and navigation, with a browser-driven audit.
+- Audits website discoverability with [SEO Audit](skills/seo-audit/SKILL.md), covering technical indexing, content, structured data, sitemaps, links, AI search and publication at scale. [GitHub Discoverability](skills/github-discoverability/SKILL.md) assesses repository metadata, documentation and measurement; existing [performance](skills/performance-profiler/SKILL.md) and [localisation](skills/i18n-localization/SKILL.md) procedures cover Core Web Vitals, image delivery and hreflang.
 - Maintains British English and Romanian language preferences through the mandatory `english-language` and `romanian-language` skills, applied to every file.
 - Defines test design, edge-case coverage, test suite auditing, shared test values, and manual QA acceptance criteria.
+- Provides [Playwright Testing](skills/playwright-testing/SKILL.md) for browser, component and API regression checks, with browser exploration, Cypress and Selenium migration, and CI selection procedures. [Test Design](skills/test-design/SKILL.md), [Browser Diagnostics](skills/failure-triage/references/playwright.md) and [Browser Test Handoff](skills/qa-acceptance/references/browser-test-handoff.md) cover case selection, trace analysis and manual case conversion.
 - Observes a pull request to merge readiness through the `pr-babysit` skill, verifying each finding before correction.
 - Verifies a release after publication or deployment through the `release-verification` skill, per surface and with explicit coverage gaps.
 - Verifies its own content in continuous integration by executing the instruction-gate hook tests, validating every governed GitHub document against its template, and parsing every workflow file.
@@ -60,6 +64,10 @@ A curated collection of instruction files and skills that encode reusable coding
 - Provides the opt-in **Token Saver** (restricted tools, terse reporting) and **LiteLLM** (pre-execution instruction gating, semantic audits) agents.
 - Provides game-modding conventions for MethodScript, Imperator: Rome, Stellaris, Crusader Kings II and III, Civilization IV, V, VI, and Beyond Earth, Victoria 3, Europa Universalis V, Old World, and Total War: Rome Remastered.
 - Provides on-demand procedures for context, implementation planning, research, review, migration, profiling, localisation, memory, documentation, release, and workflow automation.
+- Turns agreed requirements into [specifications and dependent tickets](skills/implementation-planning/references/requirements-and-tickets.md). Separate on-demand skills cover [issue triage](skills/issue-triage/SKILL.md), [software module design](skills/module-design/SKILL.md) and [technical explanations](skills/technical-explanation/SKILL.md). Skill-authoring rules reside in [the skill authoring instructions](instructions/common/common.skills.instructions.md), while context-cost guidance resides in [instruction-budget audit](skills/instruction-budget-audit/SKILL.md).
+- Maps business terms and invariants with [domain modelling](skills/domain-modelling/SKILL.md), specifies storage and replay guarantees with [data system design](skills/data-system-design/SKILL.md), and assesses dependency failures with [service resilience](skills/service-resilience/SKILL.md). Use [refactoring](skills/refactoring/SKILL.md) to restructure code while preserving observable results.
+- Extends engineering guidance with [MCP tool design](skills/module-design/references/mcp-tool-design.md), [technical debt assessment](skills/refactoring/SKILL.md), [incident review](skills/failure-triage/references/service-incident-review.md) and [launch readiness and release notes](skills/release-verification/references/launch-readiness.md).
+- Provides focused procedures for [API design](skills/api-design/SKILL.md), [deployment design](skills/deployment-design/SKILL.md), [web applications](skills/web-application-design/SKILL.md), [mobile applications](skills/mobile-application-design/SKILL.md), [model systems](skills/model-system-design/SKILL.md) and [repository maintenance](skills/repository-maintenance/SKILL.md). Existing design, data, resilience, release and test procedures incorporate related concepts without duplicating their responsibilities.
 - Holds each document and workflow template, its rules, the fidelity contract, and the validation script in the corresponding skill, so they load only for generation tasks.
 - Triggers documentation updates for affected repository files whenever a skill modifies code or dependencies.
 
@@ -155,6 +163,10 @@ The [Shell coding instructions](instructions/shell/shell.coding.instructions.md)
 The [xml-code-quality](skills/xml-code-quality/SKILL.md) skill applies to relevant XML document and configuration concerns, including Maven, Spring, Hibernate, Android, and web application descriptors, even without diagnostics; explicit local instructions and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per XML rule in topic references, with security rules in the [XML security instructions](instructions/xml/xml.security.instructions.md), which apply to every XML file.
 
 The [html-code-quality](skills/html-code-quality/SKILL.md) skill applies to relevant HTML page and template concerns, including accessibility, ARIA roles and properties, keyboard focus, and obsolete markup, even without diagnostics; explicit local instructions and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per HTML rule in topic references, with security rules in the [HTML security instructions](instructions/html/html.security.instructions.md), which apply to every HTML file.
+
+The [TypeScript coding instructions](instructions/typescript/typescript.coding.instructions.md) require [typescript-code-quality](skills/typescript-code-quality/SKILL.md) for TypeScript edits and reviews, including type assertions, unions, enums, promises, DOM and Node.js APIs, React and JSX, Angular, and accessibility, even without diagnostics; explicit local instructions and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per TypeScript rule in topic references, with security rules in the [TypeScript security instructions](instructions/typescript/typescript.security.instructions.md), which apply to every TypeScript source file.
+
+The [rust-code-quality](skills/rust-code-quality/SKILL.md) skill applies to relevant Rust API and analyser concerns, including trait implementations, iterators, `async` code, and unsafe code, even without diagnostics; explicit local instructions and required contracts take precedence over its directives. The skill's rule catalogue contains one directive per Rust rule in topic references; the [Rust security instructions](instructions/rust/rust.security.instructions.md), which apply to every Rust source file, contain the Rust security conventions and define no security rules.
 
 For example:
 
@@ -274,21 +286,32 @@ The tracked project is content-focused. Instruction families are separated by la
 | `instructions/methodscript/` | MethodScript coding and style conventions; require the `methodscript` skill |
 | `instructions/polyglot/` | PolyGlot dictionary conventions |
 | `instructions/python/` | Python coding, error-handling, and security conventions and security rules; the remaining Python rules reside in the `python-code-quality` skill |
+| `instructions/rust/` | Rust security conventions; the Rust rule catalogue, which defines no security rules, resides in the `rust-code-quality` skill |
 | `instructions/shell/` | Shell coding, naming, error-handling, and security conventions and security rules; the remaining Shell rules reside in the `shell-code-quality` skill |
-| `instructions/typescript/` | TypeScript coding, naming, and style conventions |
+| `instructions/typescript/` | TypeScript coding, naming, style, and security conventions and security rules; the remaining TypeScript rules reside in the `typescript-code-quality` skill |
 | `instructions/xml/` | XML security guidance and security rules; the remaining XML rules reside in the `xml-code-quality` skill |
 | `scripts/` | Cross-platform installers for detected Copilot and Codex hosts |
 | `skills/` | On-demand procedures, templates, validators, and references |
 
 ## 🏗️ Architecture
 
-GitHub Copilot Memories is a content-only repository of instruction files, skills, and agents.
+GitHub Copilot Memories separates file-scoped instructions from on-demand skills. Requirements interviews, issue triage, software design, refactoring, technical explanations, Playwright testing and search-discoverability audits load by purpose rather than on every code edit. API, deployment, web, mobile, model-system and repository-maintenance procedures likewise load on demand. [Game Development](skills/game-development/SKILL.md) selects guidance for the project's engine and the requested change. [UI Design Review](skills/ui-design-review/SKILL.md) uses focused references for art direction, design systems, interaction, game interfaces and rendered verification. Source-repository attribution and integration inventories reside in repository documentation, separate from standalone skill procedures. These integrations introduce no runtime dependency.
 
 See the [Architecture Documentation](./ARCHITECTURE.md) for the system context, principal components, runtime processes, ownership boundaries, dependencies, constraints, and extension points.
 
 ## 🗺️ Roadmap
 
 See [ROADMAP.md](./ROADMAP.md) for planned work and forthcoming changes.
+
+## 📚 Documentation
+
+The provenance records identify external concepts, their responsible procedures and deliberate exclusions.
+
+| Resource | Description |
+|----------|-------------|
+| [Awesome Agent Skills Integration](docs/provenance/awesome-agent-skills.md) | Catalogue coverage, procedure placement and exclusions. |
+| [Better Design Integration](docs/provenance/better-design.md) | Interface design concept placement and adaptation decisions. |
+| [Game Development Catalogue Integration](docs/provenance/game-development.md) | Engine and discipline coverage, responsible procedures and exclusions. |
 
 ## 🤝 Contributing
 
@@ -309,6 +332,21 @@ See the [Contributing Guidelines](./CONTRIBUTING.md) for details on how to repor
 ## 📜 Code of Conduct
 
 See the [Code of Conduct](./CODE_OF_CONDUCT.md) for the standards of conduct expected in all project spaces.
+
+## 🙏 Acknowledgements
+
+- [Agent Rules Books](https://github.com/ciembor/agent-rules-books/tree/893a88a6fce3a80c565bf39ac65021b43a8b2990) informed the guidance on software design, incremental delivery, refactoring and production resilience.
+- [Agentic SEO Skill](https://github.com/Bhanunamikaze/Agentic-SEO-Skill/tree/445c46c268d947fac25c4b57d38aaf723129fe62) informed the search-discoverability procedures; [integration decisions](docs/provenance/seo-audit.md) document concept placement and corrections supported by primary sources.
+- [AI Skills Collection](https://github.com/MarcoNasi/AI-Skills/tree/6b48f1990ab81923f9263cd3b10c9a55081b1953) informed the independently composed engineering procedures. Its custom licence credits HighMark-IT and [TRAE Agents](https://github.com/HighMark-31/TRAE-Agents); [source-topic placement and reuse constraints](docs/provenance/ai-skills-integration.md) distinguish concepts from excluded source implementations.
+- [Awesome Agent Skills by Kodus](https://github.com/kodustech/awesome-agent-skills/blob/40b93f9d6dea66f019140eef72a569be0b11de08/README.md) informed the defensive modelling, evidence verification and related procedure refinements. See the [catalogue integration record](docs/provenance/awesome-agent-skills.md) for placement and exclusions.
+- [Awesome Claude Corporate Skills](https://github.com/w95/awesome-claude-corporate-skills/tree/78dbc7c719920610d5b1c60bd13d9bb52d711c7a) informed the engineering-focused procedures and extensions to existing skills. Provider integrations, executable helpers and non-engineering procedures were excluded.
+- [Awesome Gamedev Agent Skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/38c4a0267b7fc7e454a53186992ba30d209f04ac) informed the game development procedure and extensions for interfaces, testing, performance and delivery. See the [catalogue integration record](docs/provenance/game-development.md).
+- [Better Design](https://github.com/Moddingflow/better-design/tree/c373ad7fa122b8c0d63b1be756443cc93a56e71d) informed the art direction, design system, interaction and rendered-interface procedures; see [concept placement and adaptations](docs/provenance/better-design.md).
+- [Matt Pocock's Skills](https://github.com/mattpocock/skills) served as inspiration and some concepts have been used to improve this repo.
+- [Playwright Best Practices by Currents](https://github.com/currents-dev/playwright-best-practices-skill/tree/0b75b5835a87de1fdd202ba965f3bc5a27738fdf) informed the browser-testing procedures; [integration decisions and source licence](docs/provenance/playwright-testing.md) record all source-topic destinations and corrected examples.
+- [TestDino Playwright Skill](https://github.com/testdino-hq/playwright-skill/tree/0560e624476a14b9e5de2a25ebc71a22cdc8a3fc) informed the additional browser testing and QA procedures; see the [source coverage and integration decisions](docs/provenance/playwright-testing.md#testdino-integration).
+- [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) supplies the interface review rules, pre-delivery checklist and audit script under the MIT licence, Copyright (c) 2024 Next Level Builder. Rule identifiers retain their original form.
+- [UnitOneAI SecuritySkills](https://github.com/UnitOneAI/SecuritySkills), authored by unitoneai under the MIT licence, supplies the adapted agent security (1.0.2), API security and C#/.NET supplement (1.0.0), pipeline security (1.0.0), prompt injection (1.0.2), secrets management (1.0.1) and secure code review (1.0.0) procedures. Dependency scanning, SBOM analysis and CVE triage (1.0.0) are consolidated into supply-chain security.
 
 ## 🔒 Security
 

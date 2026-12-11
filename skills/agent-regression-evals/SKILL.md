@@ -13,3 +13,9 @@ Adjudicate a modification to an agent, prompt, model, or tool through repeated m
 - Compare per case, in pairs, against the baseline; an aggregate pass rate conceals the individual case that regressed.
 - Block a merge on a substantiated regression in a critical case, and report a pass-rate decline that lies within the noise band as inconclusive rather than as a regression.
 - Report the trial count, the baseline and candidate figures, the statistical outcome, the quarantined cases, and the residual uncertainty.
+
+## Grade Generated Artefacts
+
+- Prefer executable or deterministic checks for objective criteria. For qualities requiring judgement, define a rubric with observable anchors and calibrate the judge on human-labelled cases. Blind identity and randomise presentation order where practical; examine disagreement and refer consequential ambiguity to a human reviewer.
+- If an evaluator proposes revisions, bound the iterations, time and expenditure. Preserve each version, rerun objective checks and retain the strongest verified candidate. Use held-out cases for release comparisons; a higher self-assigned score is not independent evidence of improvement.
+- For coding benchmarks, pin suite and harness revisions and record language, environment, sampling settings and attempt budget. Compare pass@k only for compatible settings and distinguish unsuccessful solutions from harness errors or suspected benchmark contamination.

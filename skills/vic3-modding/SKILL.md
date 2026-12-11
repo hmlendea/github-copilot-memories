@@ -7,7 +7,7 @@ description: "Use when creating or editing a Victoria 3 mod, or when working wit
 
 Apply when authoring or reviewing content for **Victoria 3** (Paradox Development Studio, Clausewitz engine with the Jomini scripting layer).
 
-Source material: the [Victoria 3 Wiki](https://vic3.paradoxwikis.com/Victoria_3_Wiki) pages `Modding`, `Mod`, `Mod structure`, `Mod compatibility` (redirected from `Mod files load order`), `Defines`, `Effect`, `Trigger`, `Scope`, `Event target`, `Data types` (GUI script), `Script value`, `Macro`, `On actions`, `Event modding`, `Decision modding`, `Journal entry modding`, `Scripted gui`, `Localization`, `Script localization`, `Interface modding`, `History modding`, `Map modding`, `State modding guide`, `New country modding`, `Country modding`, `Law modding`, `Interest group modding`, `Character modding`, `Institution modding`, `Decree modding`, `Diplomacy modding`, `Power bloc modding`, `Political movement modding`, `Goods modding`, `Pop modding`, `Building modding`, `Technology modding`, `Culture modding`, `Religion modding`, `Discrimination trait modding`, `Flag modding`, `Graphical asset modding`, `Model modding`, `Sound modding`, `AI modding`, `Console commands`, and `Scripted test`. Wiki pages are last-verified for versions 1.8–1.13; treat any unconfirmed detail as needing verification against the installed game files and the `script_docs` dump.
+Treat any unconfirmed detail as requiring verification against the installed game files and the `script_docs` dump.
 
 ## Non-Negotiable Build Rules
 

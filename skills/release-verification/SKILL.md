@@ -1,7 +1,11 @@
 ---
 name: release-verification
-description: "Use after a release, publication, or deployment to verify the delivered artefact and observe the affected surfaces until the observation window is clean. Covers release identity, surface evidence, finding classification, observation cadence, and partial-verification reporting."
+description: "Use to prepare a launch readiness review or changelog, or after a release, publication or deployment to verify the delivered artefact and observe affected surfaces. Covers release identity, game exports, Steam and itch.io delivery, surface evidence, finding classification, observation cadence and partial verification."
 ---
+
+For preparation prior to publication, use [Launch Readiness and Release Notes](references/launch-readiness.md).
+For an exported game or storefront build, use [Game Distribution](references/game-distribution.md) in conjunction with the applicable phase.
+The procedure below applies after publication or deployment.
 
 Regard a successful merge, publish, or deploy command as the commencement of verification, not its conclusion.
 - Establish the release identity first: repository, version, immutable tag commit, merge commit, deployment target, and every affected delivery surface; derive each from registry, provider, or deployment metadata rather than the current branch or the latest build.

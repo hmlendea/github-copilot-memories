@@ -7,7 +7,7 @@ description: "Use when creating or editing a Europa Universalis V mod, or when w
 
 Apply when authoring or reviewing content for **Europa Universalis V** (Paradox Development Studio / Paradox Tinto, Clausewitz engine with the Jomini scripting layer).
 
-Source material: the [EU5 Wiki](https://eu5.paradoxwikis.com/Modding) pages `Modding`, `Mod`, `Mod structure`, `Mod compatibility`, `Setup modding`, `Effect`, `Trigger`, `Scope`, `Scope link`, `Event modding`, `On action`, `Mean time to happen`, `Modifier types`, `Modifier modding`, `Variable`, `Script value`, `Macro`, `Defines`, `Localization`, `GUI script`, `Scripted gui`, `Interface modding guide`, `Action modding`, `Disaster modding`, `Mission modding`, `Situation modding`, `Advance modding`, `Art modding`, `Building modding`, `Character modding`, `Concept modding`, `Country modding`, `Culture modding`, `Disease modding`, `Estate modding`, `Goods modding`, `Institution modding`, `International organization modding`, `Law modding`, `Pop modding`, `Religion modding`, `Subject type modding`, `Trait modding`, `Unit modding`, `War modding`, `Map modding`, `Terrain modding`, `Flag modding`, `Input action`, `Console commands`, and `Save-game editing`, plus the community project `HLJSXK/eu5-modding-project` (target layout, metadata, and observed compatibility practice). Wiki page states range from pre-release through 1.4; treat any unconfirmed detail as needing verification against the installed `game/` files, the `script_docs` dump, the `dump_data_types` dump, and `error.log`.
+Treat any unconfirmed detail as requiring verification against the installed `game/` files, the `script_docs` dump, the `dump_data_types` dump, and `error.log`.
 
 ## Non-Negotiable Build Rules
 

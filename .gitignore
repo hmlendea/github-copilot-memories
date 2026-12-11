@@ -2,6 +2,13 @@
 
 !.github/
 !agents/
+!docs/
+/docs/*
+!/docs/provenance/
+/docs/provenance/*
+!/docs/provenance/awesome-agent-skills.md
+!/docs/provenance/better-design.md
+!/docs/provenance/game-development.md
 !hooks/
 !instructions/
 !scripts/

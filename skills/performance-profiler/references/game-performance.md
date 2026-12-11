@@ -1,0 +1,6 @@
+# Game Performance
+
+1. Derive the frame-time budget from the intended presentation rate. Establish a reproducible scene, route or replay on representative hardware. Record platform, engine version, player configuration, resolution and cap or synchronisation settings. Measure warm traversal separately from cold loading and shader compilation.
+2. Report frame-time median, higher percentiles and presentation deadline misses. Measure CPU simulation, render submission, GPU time, allocations, memory and loading or streaming stalls as relevant. CPU and GPU execution may overlap; do not sum them as independent portions of elapsed frame time. Measure GPU performance in the delivered player rather than relying on an editor or headless run.
+3. Modify the measured constriction. Consider batching and material reuse for submission, reduced overdraw or illumination cost for the GPU, and allocation reduction for collection spikes. Use pooling only when allocation or creation costs justify it; verify state reset and memory limits. Measure artefact composition separately from runtime memory.
+4. Repeat the baseline workload and compare timings, maximum memory and functional or visual regressions. Preserve the associated captures and state any uncontrolled condition. Do not infer frame pacing from mean FPS alone.

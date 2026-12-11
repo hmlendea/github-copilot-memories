@@ -1,0 +1,47 @@
+# TypeScript Rules: Types And Inheritance
+
+One directive per TypeScript rule in this area. Explicit local instructions prevail; see the [rule catalogue](../SKILL.md#rule-catalogue) for precedence notes.
+
+- Never introduce a type assertion (`value as Type`, `<Type>value`) or a non-null assertion (`value!`) that does not alter the expression type.
+- Never return values from constructors.
+- Delete unused private class members (`#field`, `#method()`).
+- Never duplicate member names in a class or object literal.
+- Declare `public static` fields `readonly`.
+- Declare class fields `readonly` when they are assigned only in their declaration or in the constructor.
+- Never declare a method named `constructor` in an interface or a method named `new` in a class; describe constructors with a construct signature (`new (): Type`).
+- Initialise enum members only with string or number literals, never with variables, expressions, or template literals.
+- Define a `toString()` method on every object or class that is converted or coerced to a string.
+- Delete constructors that are vacant or only forward their arguments to `super()`.
+- Never modify the prototypes of native objects (`Array.prototype`, `Object.prototype`).
+- Use `Object.hasOwn()` rather than `hasOwnProperty()` or `Object.prototype.hasOwnProperty.call()`.
+- Never mix string and number values within one enum.
+- Never use the `__proto__` property; use `Object.getPrototypeOf()` and `Object.setPrototypeOf()`.
+- Use `as const` rather than a literal type annotation or assertion (`let size: 2 = 2`, `'left' as 'left'`) to obtain a literal type.
+- Use a function type (`type Callback = () => number`) rather than an interface or object type literal containing only a call signature. **Local precedence:** The style instructions prefer `interface` over `type` for object shapes and restrict `type` to unions, intersections, and primitive aliases; declare inline function types (`(value: number) => string`) for parameters and members, retain an `I`-prefixed interface with a single call signature where a named function type is required, and report each occurrence.
+- Never constrain a type parameter to `any` or `unknown` (`<T extends unknown>`); omit the constraint.
+- Never declare a type alias that only renames another type (`type Text = string`); use the original type directly.
+- Declare `this` as the return type of methods that return `this`, so that chained calls on subclasses retain the subclass type.
+- Never separate a non-null assertion from a subsequent `=`, `==`, or `===` by a space alone (`value! == other`), which reads as a negated comparison; parenthesise the operand (`(value!) == other`) or delete the assertion.
+- Never include union or intersection constituents that another constituent absorbs or that have no effect (`any | Type`, `never | Type`, `unknown & Type`, `1 & number`).
+- Initialise either every member of an enum or none of them.
+- Assign a distinct value to every enum member.
+- Never declare vacant classes.
+- Ensure getters and setters access the field they are named after, and return an explicit value from every getter path (a bare `return;` is prohibited).
+- Use `new` with native constructors that require it (`Object`, `Array`, `Map`, `Set`, `Date`, `Error`, `Promise`, typed arrays), and never with `String`, `Number`, `Boolean`, `Symbol`, or `BigInt`.
+- Never access a property recursively from its own getter or setter (`get name() { return this.name; }`).
+- Declare class properties as class fields rather than assigning them in the constructor.
+- Never use `instanceof` with native types; use `typeof` for primitives and `Array.isArray()` for arrays.
+- Compare with `undefined` directly (`value === undefined`) rather than via `typeof value === 'undefined'`.
+- Never assign `this` to a variable (`const self = this`); use arrow functions.
+- Access methods from prototypes (`Array.prototype.slice.call()`), never from instances (`[].slice.call()`).
+- Never repeat a constituent within a union or intersection type (`string | number | string`).
+- Declare a type predicate return type (`value is Type`) on functions that narrow a type via a boolean result.
+- Declare a type alias for any union or intersection of three or more constituents that recurs three or more times.
+- Never intersect a type with `any`, `never`, `null`, `undefined`, `void`, or a type without members (`{}`); these intersections collapse to `any` or `never`, or have no effect.
+- Use `delete` only on object properties, never on variables or functions.
+- Never declare an optional property with both `?` and `| undefined`; select one syntax.
+- Never use wrapper objects for primitives (`new String()`, `new Number()`, `new Boolean()`).
+- Never use `this` beyond functions and classes (the global `this`).
+- Use `new` only with functions and classes; JSDoc annotations do not qualify a value as a constructor.
+- Invoke `super()` exactly once in every constructor of a derived class, prior to accessing `this`, and never in a non-derived class.
+- Never construct an object with `new` without using the result.

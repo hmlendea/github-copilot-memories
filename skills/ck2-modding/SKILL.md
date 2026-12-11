@@ -7,7 +7,7 @@ description: "Use when creating or editing a Crusader Kings II mod, or when work
 
 Apply when authoring or reviewing content for **Crusader Kings II** (Paradox Development Studio, Clausewitz engine). The wiki's newest documented build is 3.3.5.1 (checksum `SOHY`); verify the installed build before trusting a patch-sensitive detail.
 
-Source material: the [CK2 Wiki](https://ck2.paradoxwikis.com/Crusader_Kings_II_Wiki) pages `Modding`, `Mods`, `Creating a mod`, `Mod file`, `Scripting`, `Scopes`, `Conditions`, `Commands`, `Event modding`, `Decision modding`, `Character modding`, `Dynasty modding`, `Title modding`, `Province modding`, `History modding`, `Trait modding`, `Religion modding`, `Culture modding`, `Government modding`, `Law modding`, `Building modding`, `Casus Belli modding`, `Modifiers`, `Defines`, `Localisation`, `Interface modding`, `Graphics modding`, `Portrait modding`, `Coats of arms modding`, `Map modding`, `Music modding`, `Console commands`, `Troubleshooting`, `The Validator`, and `Steam Workshop`. Wiki pages are version-tagged per section (most verified 2.7–3.3); treat any unconfirmed detail as needing verification against the installed game files and The Validator output.
+Treat any unconfirmed detail as requiring verification against the installed game files and The Validator output.
 
 ## Non-Negotiable Build Rules
 

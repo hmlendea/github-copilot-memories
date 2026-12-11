@@ -132,12 +132,12 @@ Load this file for a UI review or audit pass, or when a category needs detail be
 ## 7. Animation (Medium)
 
 - `duration-timing` — Choose shared motion tokens by distance, complexity, platform, and user context; verify that feedback stays responsive instead of treating one duration range as universal.
-- `transform-performance` — Animate transform and opacity only; avoid animating width, height, top, or left.
+- `transform-performance` — Prefer transform and opacity; justify and measure layout-affecting transitions.
 - `loading-states` — Match feedback to the expected wait; avoid flashing indicators for near-instant work and unexplained waits for slow work.
 - `excessive-motion` — Animate at most one or two key elements per view.
 - `easing` — Decelerate on arrival, accelerate on departure, and use linear motion only for genuinely constant-rate progress or rotation.
 - `motion-meaning` — Every animation expresses a cause-effect relationship rather than decoration (Apple HIG).
-- `state-transition` — State changes animate smoothly rather than snapping.
+- `state-transition` — Use a transition when it clarifies a state change. Preserve visible feedback when an instant change is preferable or reduced motion is requested.
 - `continuity` — Screen transitions maintain spatial continuity through shared elements or directional slides (Apple HIG).
 - `parallax-subtle` — Use parallax sparingly, honour reduced motion, and never cause disorientation (Apple HIG).
 - `spring-physics` — Prefer spring or physics-based curves for natural feel (Apple HIG).

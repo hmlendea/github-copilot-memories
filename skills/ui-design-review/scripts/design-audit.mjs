@@ -28,10 +28,6 @@
  *     auto-detection fails.
  *   - Exits with status 2 when high-severity findings exist, so it can gate a
  *     pipeline. Status 1 indicates a launch or navigation failure.
- *
- * Derived from nextlevelbuilder/ui-ux-pro-max-skill (MIT licence,
- * Copyright (c) 2024 Next Level Builder), adapted to this repository's
- * conventions.
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';

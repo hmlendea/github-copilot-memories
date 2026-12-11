@@ -28,7 +28,7 @@ A Workshop subscription places only a stub `.mod` in the mod directory pointing 
 - `my_mod.mod` — created by the Mod Tools dialog; this is what the launcher lists for a local mod.
 - `my_mod/descriptor.mod` — created by the launcher on the **first upload**; it links the folder to the published Workshop item and is used for subsequent updates. Do not ship a mod without it if you intend to update an existing Workshop entry.
 
-New launchers rewrite the `path` field in the `.mod` to an absolute path (`C:/Users/.../mod/my_mod`). This breaks loading for some users. Recovery:
+Recent launchers rewrite the `path` field in the `.mod` to a user-profile path (`%USERPROFILE%/mod/my_mod`). This can prevent loading for some users. Restoration:
 
 1. Restore a relative path such as `path="mod/my_mod"`.
 2. Mark the file read-only (file properties) so the launcher cannot rewrite it.

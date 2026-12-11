@@ -26,3 +26,7 @@ applyTo: "**/*.{ts,tsx}"
   3. Local imports (relative paths: `./`, `../`).
 - Sort all imports alphabetically within each group.
 - Prefer named exports and named imports over default exports.
+
+### Conditional Quality Skill
+
+- Invoke [typescript-code-quality](../../skills/typescript-code-quality/SKILL.md) prior to editing or reviewing TypeScript code; load each rule reference listed in its Rule Catalogue whose topic the change touches, and the [security instructions](typescript.security.instructions.md) for security-relevant changes.
